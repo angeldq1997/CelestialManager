@@ -30,7 +30,7 @@ public class ConnectionBD {
      * @return the connection to the database if is null it creates a new object of this class, which reads the properties from a connection.xml
      */
     public static Connection getConnection() {
-        if(instance ==null){
+        if(instance == null){
             instance = new ConnectionBD();
         }
         return con;
