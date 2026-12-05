@@ -1,0 +1,117 @@
+package es.angeldam.celestialmanager.model.DAO;
+
+import es.angeldam.celestialmanager.model.connection.ConnectionBD;
+import es.angeldam.celestialmanager.model.entity.Astronaut;
+import es.angeldam.celestialmanager.model.entity.enums.Nationality;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AstronautDAO {
+    private static final String SQL_GET_ALL = "SELECT * FROM Astronaut";
+
+    private static final String SQL_GET_BY_ID = "SELECT * FROM Astronaut WHERE idAstronaut = ?";
+
+    private static final String SQL_SAVE = "INSERT INTO Astronaut VALUES " +
+            "(name, nationality, onActive, training_complete) = ? , ?, ?";
+
+    private static final String SQL_UPDATE = "UPDATE Astronaut SET name = ?," +
+            "nationality = ?, onActive = ?, training_complete = ? WHERE idAstronaut = ?";
+
+    private static final String SQL_DELETE = "DELETE FROM Astronaut WHERE idAstronaut = '?'";
+
+    public Astronaut getByID(int idAstronaut) throws SQLException {
+        Astronaut astronaut = null;
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return astronaut;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_ID)) {
+            ps.setInt(1, idAstronaut);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                astronaut = new Astronaut(
+                        rs.getInt("idAstronaut"),
+                        rs.getString("name"),
+                        Nationality.valueOf(rs.getString("nationality")),
+                        rs.getBoolean("onActive"),
+                        rs.getBoolean("training_complete")
+                );
+            }
+        }
+        return astronaut;
+    }
+
+    public List<Astronaut> getAll() throws SQLException {
+        List<Astronaut> astronauts = new ArrayList<>();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return astronauts;
+        }
+        try (Statement st = conn.createStatement()) {
+            ResultSet rs = st.executeQuery(SQL_GET_ALL);
+            while (rs.next()) {
+                Astronaut astronaut = new Astronaut(
+                        rs.getInt("idAstronaut"),
+                        rs.getString("name"),
+                        Nationality.valueOf(rs.getString("nationality")),
+                        rs.getBoolean("onActive"),
+                        rs.getBoolean("training_complete")
+                );
+                astronauts.add(astronaut);
+            }
+        }
+        return astronauts;
+    }
+
+    public boolean save(Astronaut astronaut) throws SQLException {
+        boolean savedSuccessful = false;
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return savedSuccessful;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_SAVE)) {
+            ps.setString(1, astronaut.getName());
+            ps.setString(2, astronaut.getNationality().toString());
+            ps.setBoolean(3, astronaut.isOnActive());
+            ps.setBoolean(4, astronaut.isTraining_complete());
+            if (ps.executeUpdate() == 0) {
+                return savedSuccessful;
+            }
+            savedSuccessful = true;
+        }
+        return savedSuccessful;
+    }
+
+    public int update(Astronaut astronaut) throws SQLException {
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return 0;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_UPDATE)) {
+            ps.setString(1, astronaut.getName());
+            ps.setString(2, astronaut.getNationality().toString());
+            ps.setBoolean(3, astronaut.isOnActive());
+            ps.setBoolean(4, astronaut.isTraining_complete());
+            ps.setInt(5, astronaut.getIdAstronaut());
+            return ps.executeUpdate();
+        }
+    }
+
+    public boolean remove(Astronaut astronaut) throws SQLException {
+        boolean removed = false;
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return removed;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_DELETE)) {
+            ps.setInt(1, astronaut.getIdAstronaut());
+            if (ps.executeUpdate() == 0) {
+                return removed;
+            }
+            removed = true;
+        }
+        return removed;
+    }
+}

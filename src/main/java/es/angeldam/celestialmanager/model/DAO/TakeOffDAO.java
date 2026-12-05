@@ -1,0 +1,121 @@
+package es.angeldam.celestialmanager.model.DAO;
+
+import es.angeldam.celestialmanager.model.connection.ConnectionBD;
+
+import es.angeldam.celestialmanager.model.entity.TakeOff;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class TakeOffDAO {
+    private static final String SQL_GET_ALL = "SELECT * FROM takeOff";
+
+    private static final String SQL_GET_BY_ID = "SELECT * FROM takeOff WHERE idTakeOff = ?";
+
+    private static final String SQL_SAVE = "INSERT INTO takeOff VALUES " +
+            "(idProject, idRocket, takeOffDate, returnDate) = ? , ?, ?, ?";
+
+    private static final String SQL_UPDATE = "UPDATE takeOff SET idProject = ?," +
+            "idRocket = ?, takeOffDate = ?, returnDate = ? WHERE idTakeOff = ?";
+
+    private static final String SQL_DELETE = "DELETE FROM takeOff WHERE idTakeOff = '?'";
+
+    public TakeOff getByID(int idTakeOff) throws SQLException {
+        TakeOff project = null;
+        ProjectDAO projectDAO = new ProjectDAO();
+        RocketDAO rocketDAO = new RocketDAO();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return project;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_ID)) {
+            ps.setInt(1, idTakeOff);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                project = new TakeOff(
+                        rs.getInt("idTakeOff"),
+                        projectDAO.getByID( rs.getInt("idProject") ),
+                        rocketDAO.getByID( rs.getInt("idRocket") ),
+                        rs.getDate("takeOffDate"),
+                        rs.getDate("returnDate")
+                );
+            }
+        }
+        return project;
+    }
+
+    public List<TakeOff> getAll() throws SQLException {
+        List<TakeOff> projects = new ArrayList<>();
+        ProjectDAO projectDAO = new ProjectDAO();
+        RocketDAO rocketDAO = new RocketDAO();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return projects;
+        }
+        try (Statement st = conn.createStatement()) {
+            ResultSet rs = st.executeQuery(SQL_GET_ALL);
+            while (rs.next()) {
+                TakeOff project = new TakeOff(
+                        rs.getInt("idTakeOff"),
+                        projectDAO.getByID( rs.getInt("idProject") ),
+                        rocketDAO.getByID( rs.getInt("idRocket") ),
+                        rs.getDate("takeOffDate"),
+                        rs.getDate("returnDate")
+                );
+                projects.add(project);
+            }
+        }
+        return projects;
+    }
+
+    public boolean save(TakeOff takeOff) throws SQLException {
+        boolean savedSuccessful = false;
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return savedSuccessful;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_SAVE)) {
+            ps.setInt(1, takeOff.getRocket().getIdRocket());
+            ps.setInt(2, takeOff.getProject().getIdProject());
+            ps.setDate(3, takeOff.getTakeOffDate());
+            ps.setDate(4, takeOff.getReturnDate());
+            if (ps.executeUpdate() == 0) {
+                return savedSuccessful;
+            }
+            savedSuccessful = true;
+        }
+        return savedSuccessful;
+    }
+
+    public int update(TakeOff takeOff) throws SQLException {
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return 0;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_UPDATE)) {
+            ps.setInt(1, takeOff.getRocket().getIdRocket());
+            ps.setInt(2, takeOff.getProject().getIdProject());
+            ps.setDate(3, takeOff.getTakeOffDate());
+            ps.setDate(4, takeOff.getReturnDate());
+            ps.setInt(5, takeOff.getIdTakeOff());
+            return ps.executeUpdate();
+        }
+    }
+
+    public boolean remove(TakeOff takeOff) throws SQLException {
+        boolean removed = false;
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return removed;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_DELETE)) {
+            ps.setInt(1, takeOff.getIdTakeOff());
+            if (ps.executeUpdate() == 0) {
+                return removed;
+            }
+            removed = true;
+        }
+        return removed;
+    }
+}

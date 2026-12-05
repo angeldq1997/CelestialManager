@@ -7,18 +7,18 @@ import java.util.Objects;
 
 public class CelestialBody {
     private String celestialBodyName;
-    private float radius;
     private float mass;
+    private float radius;
     private Orbit orbit;
     private Category category;
 
     public CelestialBody() {
     }
 
-    public CelestialBody(String celestialBodyName, float radius, float mass, Orbit orbit, Category category) {
+    public CelestialBody(String celestialBodyName, float mass, float radius, Orbit orbit, Category category) {
         this.celestialBodyName = celestialBodyName;
-        this.radius = radius;
         this.mass = mass;
+        this.radius = radius;
         this.orbit = orbit;
         this.category = category;
     }
@@ -31,20 +31,20 @@ public class CelestialBody {
         this.celestialBodyName = celestialBodyName;
     }
 
-    public float getRadius() {
-        return radius;
-    }
-
-    public void setRadius(float radius) {
-        this.radius = radius;
-    }
-
     public float getMass() {
         return mass;
     }
 
     public void setMass(float mass) {
         this.mass = mass;
+    }
+
+    public float getRadius() {
+        return radius;
+    }
+
+    public void setRadius(float radius) {
+        this.radius = radius;
     }
 
     public Orbit getOrbit() {
@@ -67,8 +67,8 @@ public class CelestialBody {
     public String toString() {
         return "CelestialBody{" +
                 "celestialBodyName='" + celestialBodyName + '\'' +
-                ", radius=" + radius +
                 ", mass=" + mass +
+                ", radius=" + radius +
                 ", orbit=" + orbit +
                 ", category=" + category +
                 '}';

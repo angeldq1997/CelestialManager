@@ -1,15 +1,16 @@
 package es.angeldam.celestialmanager.model.DAO;
 
-import java.util.ArrayList;
+import java.sql.SQLException;
+import java.util.List;
 
 public interface GenericDAO {
-    public <T> T getByID(int id);
+    public Object getByID(int id) throws SQLException;
 
-    public <T> ArrayList<T> getAll();
+    public <T> List<T> getAll() throws SQLException;
 
-    public <T> boolean save(T t);
+    public boolean save(Object o) throws SQLException;
 
-    public <T> int update(T t);
+    public int update(Object o) throws SQLException;
 
-    public <T> boolean remove(T t);
+    public boolean remove(Object o) throws SQLException;
 }
