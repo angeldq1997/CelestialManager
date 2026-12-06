@@ -9,18 +9,18 @@ public class CelestialBody {
     private String celestialBodyName;
     private Double mass;
     private Double radius;
-    private Orbit orbit;
     private Category category;
+    private Orbit orbit;
 
     public CelestialBody() {
     }
 
-    public CelestialBody(String celestialBodyName, Double mass, Double radius, Orbit orbit, Category category) {
+    public CelestialBody(String celestialBodyName, Double mass, Double radius, Category category, Orbit orbit) {
         this.celestialBodyName = celestialBodyName;
         this.mass = mass;
         this.radius = radius;
-        this.orbit = orbit;
         this.category = category;
+        this.orbit = orbit;
     }
 
     public String getCelestialBodyName() {
@@ -47,14 +47,6 @@ public class CelestialBody {
         this.radius = radius;
     }
 
-    public Orbit getOrbit() {
-        return orbit;
-    }
-
-    public void setOrbit(Orbit orbit) {
-        this.orbit = orbit;
-    }
-
     public Category getCategory() {
         return category;
     }
@@ -63,14 +55,22 @@ public class CelestialBody {
         this.category = category;
     }
 
+    public Orbit getOrbit() {
+        return orbit;
+    }
+
+    public void setOrbit(Orbit orbit) {
+        this.orbit = orbit;
+    }
+
     @Override
     public String toString() {
         return "CelestialBody{" +
                 "celestialBodyName='" + celestialBodyName + '\'' +
                 ", mass=" + mass +
                 ", radius=" + radius +
-                ", orbit=" + orbit +
                 ", category=" + category +
+                ", orbit=" + orbit +
                 '}';
     }
 

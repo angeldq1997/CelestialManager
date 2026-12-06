@@ -8,6 +8,7 @@ public enum Orbit {
     MEO,
     HEO,
     GTO,
-    L_POINTS,
-    HELIOCENTRIC
+    L_points,
+    Heliocentric,
+    Not_specified
 }

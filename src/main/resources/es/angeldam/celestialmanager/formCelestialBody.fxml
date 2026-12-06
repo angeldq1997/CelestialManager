@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10" styleClass="panel-box" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.angeldam.celestialmanager.controllers.FormCelestialBody">
+
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15" />
+    </padding>
+
+    <Label fx:id="formTitle" text="New Celestial Body:">
+        <styleClass>
+            <String fx:value="section-title" />
+            <String fx:value="h3" />
+        </styleClass>
+    </Label>
+
+    <GridPane hgap="10" minHeight="-Infinity" minWidth="-Infinity" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+
+        <Label styleClass="field-label" text="Name:" GridPane.rowIndex="0" />
+
+        <Label styleClass="field-label" text="Mass:" GridPane.rowIndex="1" />
+        <Label styleClass="field-label" text="Radius:" GridPane.rowIndex="2" />
+        <Label styleClass="field-label" text="Orbit:" GridPane.rowIndex="3" />
+        <Label styleClass="field-label" text="Category:" GridPane.rowIndex="4" />
+
+        <TextField fx:id="txtName" promptText="Enter a name" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <TextField fx:id="txtMass" promptText="Enter mass" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <TextField fx:id="txtRadius" promptText="Enter radius" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+          <ComboBox fx:id="cmbCategory" minHeight="-Infinity" minWidth="-Infinity" promptText="Select Category" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+          <ComboBox fx:id="cmbOrbit" minHeight="-Infinity" minWidth="-Infinity" promptText="Select Orbit" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints minHeight="-Infinity" />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+    </GridPane>
+
+    <HBox alignment="CENTER" spacing="10">
+        <Button fx:id="btnCancel" contentDisplay="CENTER" onAction="#closeWindow" text="Cancel">
+            <styleClass>
+                <String fx:value="btn" />
+                <String fx:value="btn-danger" />
+            </styleClass>
+         <HBox.margin>
+            <Insets right="40.0" />
+         </HBox.margin>
+        </Button>
+        <Button fx:id="btnSave" blendMode="DARKEN" contentDisplay="CENTER" defaultButton="true" onAction="#saveCelestialBody" text="Save">
+            <styleClass>
+                <String fx:value="btn" />
+                <String fx:value="btn-success" />
+            </styleClass>
+        </Button>
+    </HBox>
+</VBox>

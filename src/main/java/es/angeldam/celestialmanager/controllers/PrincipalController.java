@@ -1,7 +1,5 @@
 package es.angeldam.celestialmanager.controllers;
 
-
-import es.angeldam.celestialmanager.model.entity.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
@@ -12,6 +10,7 @@ import javafx.scene.control.TabPane;
 public class PrincipalController {
     @FXML public TabPane tabPane;
     @FXML public Tab illustratorTab;
+    public Tab celestialBodyTab;
 
     /**
      * Method that will initiate by default when the view is called, it hides the tabs to the normal user
