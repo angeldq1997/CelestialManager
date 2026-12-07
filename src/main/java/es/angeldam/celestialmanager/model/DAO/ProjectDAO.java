@@ -21,6 +21,8 @@ public class ProjectDAO {
 
     private static final String SQL_DELETE = "DELETE FROM Project WHERE idProject = '?'";
 
+    private static final String SQL_GET_CONTAINS = "SELECT * FROM Project WHERE CONTAINS ( objective , '%?%')";
+
     public Project getByID(int idProject) throws SQLException {
         Project project = null;
         CelestialBodyDAO celestialBodyDAO = new CelestialBodyDAO();
@@ -111,5 +113,28 @@ public class ProjectDAO {
             removed = true;
         }
         return removed;
+    }
+
+    public List<Project> getObjectiveContains(String text) throws SQLException {
+        List<Project> projects = new ArrayList<>();
+        CelestialBodyDAO celestialBodyDAO = new CelestialBodyDAO();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return projects;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_CONTAINS)) {
+            ps.setString(1, text);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Project project = new Project(
+                        rs.getInt("idProject"),
+                        rs.getString("objective"),
+                        Office.valueOf(rs.getString("office")),
+                        celestialBodyDAO.getByID(rs.getString("celestialBodyName"))
+                );
+                projects.add(project);
+            }
+        }
+        return projects;
     }
 }

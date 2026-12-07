@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="600.0" prefWidth="1300.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="es.angeldam.celestialmanager.controllers.secondaries.SecondaryControllerProject">
+    <center>
+        <ScrollPane BorderPane.alignment="TOP_CENTER">
+            <padding>
+                <Insets left="12.0" />
+            </padding>
+            <TableView fx:id="projectTable" prefHeight="400.0" prefWidth="1163.0">
+                <columns>
+                    <TableColumn fx:id="pObjectiveCol" prefWidth="527.0" text="Objective" />
+                    <TableColumn fx:id="pOfficeCol" prefWidth="276.20001220703125" text="Office" />
+                    <TableColumn fx:id="pCelestialBodyCol" prefWidth="147.99993896484375" text="Celestial body" />
+                </columns>
+            </TableView>
+        </ScrollPane>
+    </center>
+    <top>
+        <VBox alignment="CENTER" spacing="12.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets />
+            </BorderPane.margin>
+            <HBox alignment="CENTER" VBox.vgrow="NEVER">
+                <padding>
+                    <Insets top="12.0" />
+                </padding>
+                <VBox.margin>
+                    <Insets right="5.0" />
+                </VBox.margin>
+                <Button fx:id="searchButton" disable="true" mnemonicParsing="false" onAction="#searchProjects" text="Search">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </Button>
+                <TextField fx:id="searchProjectField" disable="true">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </TextField>
+                <Button fx:id="updateProjectButton" mnemonicParsing="false" onAction="#updateProject" text="Update Project">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="removeProjectButton" mnemonicParsing="false" onAction="#removeProject" text="Remove Project">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="saveProjectButton" mnemonicParsing="false" onAction="#saveProject" text="Save Project">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+            </HBox>
+            <HBox alignment="CENTER">
+                <padding>
+                    <Insets bottom="12.0" />
+                </padding>
+                <RadioButton fx:id="objectiveRadio" mnemonicParsing="false" text="Objective">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="filter" />
+                    </toggleGroup>
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+                <RadioButton fx:id="officeRadio" mnemonicParsing="false" text="Office" toggleGroup="$filter">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+                <RadioButton fx:id="celestialBodyRadio" mnemonicParsing="false" text="Celestial body" toggleGroup="$filter">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+            </HBox>
+        </VBox>
+    </top>
+</BorderPane>

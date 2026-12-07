@@ -1,14 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
-
-</AnchorPane>
+<BorderPane prefHeight="600.0" prefWidth="1300.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.angeldam.celestialmanager.controllers.secondaries.SecondaryControllerTakeOff">
+    <center>
+        <ScrollPane BorderPane.alignment="TOP_CENTER">
+            <padding>
+                <Insets left="12.0" />
+            </padding>
+            <TableView fx:id="takeOffTable" prefHeight="400.0" prefWidth="1163.0">
+                <columns>
+                    <TableColumn fx:id="tProjectCol" prefWidth="527.0" text="Project" />
+                    <TableColumn fx:id="tRocketCol" prefWidth="276.20001220703125" text="Rocket" />
+                    <TableColumn fx:id="tTakeOffDateCol" prefWidth="147.99993896484375" text="Take off date" />
+                    <TableColumn fx:id="tReturnDateCol" prefWidth="207.199951171875" text="Return date" />
+                </columns>
+            </TableView>
+        </ScrollPane>
+    </center>
+    <top>
+        <VBox alignment="CENTER" spacing="12.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets />
+            </BorderPane.margin>
+            <HBox alignment="CENTER" VBox.vgrow="NEVER">
+                <padding>
+                    <Insets top="12.0" />
+                </padding>
+                <VBox.margin>
+                    <Insets right="5.0" />
+                </VBox.margin>
+                <Button fx:id="searchButton" disable="true" mnemonicParsing="false" onAction="#searchTakeOffs" text="Search">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </Button>
+                <TextField fx:id="searchTakeOffField" disable="true">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </TextField>
+                <Button fx:id="updateTakeOffButton" mnemonicParsing="false" onAction="#updateTakeOff" text="Update take off">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="removeTakeOffButton" mnemonicParsing="false" onAction="#removeTakeOff" text="Remove take off">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="saveTakeOffButton" mnemonicParsing="false" onAction="#saveTakeOff" text="Save take off">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+            </HBox>
+            <HBox alignment="CENTER">
+                <padding>
+                    <Insets bottom="12.0" />
+                </padding>
+                <RadioButton fx:id="projectRadio" mnemonicParsing="false" text="Project">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="filter" />
+                    </toggleGroup>
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+                <RadioButton fx:id="rocketRadio" mnemonicParsing="false" text="Rocket" toggleGroup="$filter">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+                <RadioButton fx:id="takeOffRadio" mnemonicParsing="false" text="Take off date" toggleGroup="$filter">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+                <RadioButton fx:id="returnRadio" mnemonicParsing="false" text="Return date" toggleGroup="$filter">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+            </HBox>
+        </VBox>
+    </top>
+</BorderPane>

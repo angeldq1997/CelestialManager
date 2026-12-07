@@ -160,7 +160,7 @@ public class SecondaryControllerRocket {
                 Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ROCKET", "Couldn't find rocket specified with name: " + searchRocketField.getText(), "Please try again with another text");
             }
         } catch (Exception e) {
-            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ROCKET", "Rocket body with name: " + searchRocketField.getText() + " produced an exception", e.getMessage());
+            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ROCKET", "Rocket with name: " + searchRocketField.getText() + " produced an exception", e.getMessage());
         }
     }
 }

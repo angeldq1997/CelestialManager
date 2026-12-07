@@ -167,7 +167,7 @@ public class SecondaryControllerAssignment {
                 Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Couldn't find astronaut specified with name: " + searchAssignmentField.getText(), "Please try again with another text");
             }
         } catch (Exception e) {
-            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Astronaut body with name: " + searchAssignmentField.getText() + " produced an exception", e.getMessage());
+            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Astronaut with name: " + searchAssignmentField.getText() + " produced an exception", e.getMessage());
         }
     }
 }

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10" styleClass="panel-box"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="es.angeldam.celestialmanager.controllers.forms.FormProject">
+
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15" />
+    </padding>
+
+    <Label fx:id="formTitle" text="New Project:">
+        <styleClass>
+            <String fx:value="section-title" />
+            <String fx:value="h3" />
+        </styleClass>
+    </Label>
+
+    <GridPane hgap="10" minHeight="-Infinity" minWidth="-Infinity" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+
+        <Label styleClass="field-label" text="Objective:" GridPane.rowIndex="0" />
+        <Label styleClass="field-label" text="Office:" GridPane.rowIndex="1" />
+        <Label styleClass="field-label" text="Celestial body:" GridPane.rowIndex="2" />
+
+        <TextField fx:id="txtObjective" promptText="Enter an objective" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <ComboBox fx:id="cmbOffice" minHeight="-Infinity" minWidth="-Infinity" promptText="Select office" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <ComboBox fx:id="cmbCelestialBody" layoutX="120.0" layoutY="115.0" minHeight="-Infinity" minWidth="-Infinity" promptText="Select celestial body" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints minHeight="-Infinity" />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+    </GridPane>
+
+    <HBox alignment="CENTER" spacing="10">
+        <Button fx:id="btnCancel" contentDisplay="CENTER" onAction="#closeWindow" text="Cancel">
+            <styleClass>
+                <String fx:value="btn" />
+                <String fx:value="btn-danger" />
+            </styleClass>
+            <HBox.margin>
+                <Insets right="40.0" />
+            </HBox.margin>
+        </Button>
+        <Button fx:id="btnSave" blendMode="DARKEN" contentDisplay="CENTER" defaultButton="true" onAction="#saveProject" text="Save">
+            <styleClass>
+                <String fx:value="btn" />
+                <String fx:value="btn-success" />
+            </styleClass>
+        </Button>
+    </HBox>
+</VBox>

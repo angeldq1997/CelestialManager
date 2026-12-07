@@ -21,6 +21,8 @@ public class TakeOffDAO {
 
     private static final String SQL_DELETE = "DELETE FROM takeOff WHERE idTakeOff = '?'";
 
+    private static final String SQL_GET_TAKE_OFF_DATE = "SELECT * FROM takeOff WHERE takeOffDate = ?";
+
     public TakeOff getByID(int idTakeOff) throws SQLException {
         TakeOff project = null;
         ProjectDAO projectDAO = new ProjectDAO();
@@ -117,5 +119,30 @@ public class TakeOffDAO {
             removed = true;
         }
         return removed;
+    }
+
+    public List<TakeOff> getTakeOffDate(Date date) throws SQLException {
+        List<TakeOff> projects = new ArrayList<>();
+        ProjectDAO projectDAO = new ProjectDAO();
+        RocketDAO rocketDAO = new RocketDAO();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return projects;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_TAKE_OFF_DATE)) {
+            ps.setDate(1, date);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                TakeOff project = new TakeOff(
+                        rs.getInt("idTakeOff"),
+                        projectDAO.getByID( rs.getInt("idProject") ),
+                        rocketDAO.getByID( rs.getInt("idRocket") ),
+                        rs.getDate("takeOffDate"),
+                        rs.getDate("returnDate")
+                );
+                projects.add(project);
+            }
+        }
+        return projects;
     }
 }

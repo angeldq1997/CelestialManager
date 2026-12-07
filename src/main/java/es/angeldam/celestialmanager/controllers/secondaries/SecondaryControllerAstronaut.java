@@ -29,16 +29,19 @@ public class SecondaryControllerAstronaut {
     @FXML public TableColumn<Astronaut, Nationality> aNationalityCol;
     @FXML public TableColumn<Astronaut, Boolean> aOnActiveCol;
     @FXML public TableColumn<Astronaut, Boolean> aTrainingCompleteCol;
+
     @FXML public Button searchButton;
     @FXML public TextField searchAstronautField;
     @FXML public Button updateAstronautButton;
     @FXML public Button removeAstronautButton;
     @FXML public Button saveAstronautButton;
+
     @FXML public RadioButton nameRadio;
     @FXML public RadioButton nationalityRadio;
     @FXML public RadioButton onActiveRadio;
     @FXML public RadioButton trainingCompleteRadio;
     public ToggleGroup filter;
+
     AstronautDAO astronautDAO = new AstronautDAO();
 
     /**
@@ -165,7 +168,7 @@ public class SecondaryControllerAstronaut {
                 Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Couldn't find astronaut specified with name: " + searchAstronautField.getText(), "Please try again with another text");
             }
         } catch (Exception e) {
-            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Astronaut body with name: " + searchAstronautField.getText() + " produced an exception", e.getMessage());
+            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Astronaut with name: " + searchAstronautField.getText() + " produced an exception", e.getMessage());
         }
     }
 }
