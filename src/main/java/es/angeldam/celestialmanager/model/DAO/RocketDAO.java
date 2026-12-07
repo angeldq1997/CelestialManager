@@ -20,6 +20,8 @@ public class RocketDAO {
 
     private static final String SQL_DELETE = "DELETE FROM Rocket WHERE idRocket = '?'";
 
+    private static final String SQL_GET_LIKE = "SELECT * FROM Rocket WHERE name = '%?%'";
+
     public Rocket getByID(int idRocket) throws SQLException {
         Rocket rocket = null;
         Connection conn = ConnectionBD.getConnection();
@@ -108,5 +110,27 @@ public class RocketDAO {
             removed = true;
         }
         return removed;
+    }
+
+    public List<Rocket> getWithPartialName(String text) throws SQLException {
+        List<Rocket> rockets = new ArrayList<>();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return rockets;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_LIKE)) {
+            ps.setString(1, text);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Rocket rocket = new Rocket(
+                        rs.getInt("idRocket"),
+                        rs.getString("name"),
+                        rs.getInt("fuelTank"),
+                        rs.getString("moduleList")
+                );
+                rockets.add(rocket);
+            }
+        }
+        return rockets;
     }
 }

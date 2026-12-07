@@ -6,14 +6,23 @@
          prefHeight="700.0" prefWidth="1100.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx"
          xmlns:fx="http://javafx.com/fxml" fx:controller="es.angeldam.celestialmanager.controllers.PrincipalController">
     <tabs>
-        <Tab fx:id="celestialBodyTab" closable="false" text="Celestial Bodies">
-            <fx:include source="celestialBody-view.fxml"/>
-        </Tab>
         <Tab fx:id="astronautTab" closable="false" text="Astronauts">
             <fx:include source="astronaut-view.fxml"/>
         </Tab>
+        <Tab fx:id="rocketTab" closable="false" text="Rockets">
+            <fx:include source="rocket-view.fxml"/>
+        </Tab>
         <Tab fx:id="assignmentTab" closable="false" text="Assignments">
             <fx:include source="assignment-view.fxml"/>
+        </Tab>
+        <Tab fx:id="celestialBodyTab" closable="false" text="Celestial Bodies">
+            <fx:include source="celestialBody-view.fxml"/>
+        </Tab>
+        <Tab fx:id="projectTab" closable="false" text="Projects">
+            <fx:include source="project-view.fxml"/>
+        </Tab>
+        <Tab fx:id="takeOffTab" closable="false" text="Take off">
+            <fx:include source="takeOff-view.fxml"/>
         </Tab>
     </tabs>
 </TabPane>

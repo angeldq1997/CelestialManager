@@ -10,9 +10,12 @@ import javafx.scene.control.TabPane;
 public class PrincipalController {
     @FXML public TabPane tabPane;
     @FXML public Tab illustratorTab;
-    public Tab celestialBodyTab;
     public Tab astronautTab;
+    public Tab rocketTab;
     public Tab assignmentTab;
+    public Tab celestialBodyTab;
+    public Tab projectTab;
+    public Tab takeOffTab;
 
     /**
      * Method that will initiate by default when the view is called, it hides the tabs to the normal user
