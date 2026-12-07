@@ -38,6 +38,7 @@ public class SecondaryControllerAstronaut {
     @FXML public RadioButton nationalityRadio;
     @FXML public RadioButton onActiveRadio;
     @FXML public RadioButton trainingCompleteRadio;
+    public ToggleGroup filter;
     AstronautDAO astronautDAO = new AstronautDAO();
 
     /**
@@ -51,8 +52,8 @@ public class SecondaryControllerAstronaut {
 
     public void configureAstronautTable(List<Astronaut> astronauts) {
         if( astronauts == null || astronauts.isEmpty() || astronauts.getFirst() == null ){
-            astronautTable.setPlaceholder(new Label("There isn't celestial bodies to show"));
-            Utils.alert(Alert.AlertType.ERROR, "DATABASE ERROR", "The astronomy database couldn't get any results", "There isn't celestial bodies to show");
+            astronautTable.setPlaceholder(new Label("There isn't astronauts to show"));
+            Utils.alert(Alert.AlertType.ERROR, "DATABASE ERROR", "The astronomy database couldn't get any results", "There aren't astronauts to show");
         }else {
             aNameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
             aNationalityCol.setCellValueFactory(new PropertyValueFactory<>("nationality"));

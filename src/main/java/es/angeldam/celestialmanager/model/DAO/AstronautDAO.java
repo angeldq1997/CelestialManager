@@ -14,7 +14,7 @@ public class AstronautDAO {
     private static final String SQL_GET_BY_ID = "SELECT * FROM Astronaut WHERE idAstronaut = ?";
 
     private static final String SQL_SAVE = "INSERT INTO Astronaut VALUES " +
-            "(name, nationality, onActive, training_complete) = ? , ?, ?";
+            "(name, nationality, onActive, training_complete) = ?, ?, ?, ?";
 
     private static final String SQL_UPDATE = "UPDATE Astronaut SET name = ?," +
             "nationality = ?, onActive = ?, training_complete = ? WHERE idAstronaut = ?";

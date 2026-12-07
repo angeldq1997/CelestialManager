@@ -8,17 +8,17 @@ public class Assignment {
     private Astronaut astronaut;
     private Rocket rocket;
     private Date plannedDate;
-    private int leaderId;
+    private Astronaut leader;
 
     public Assignment() {
     }
 
-    public Assignment(int idAssignment, Astronaut astronaut, Rocket rocket, Date plannedDate, int leaderId) {
+    public Assignment(int idAssignment, Astronaut astronaut, Rocket rocket, Date plannedDate, Astronaut leader) {
         this.idAssignment = idAssignment;
         this.astronaut = astronaut;
         this.rocket = rocket;
         this.plannedDate = plannedDate;
-        this.leaderId = leaderId;
+        this.leader = leader;
     }
 
     public int getIdAssignment() {
@@ -53,12 +53,12 @@ public class Assignment {
         this.plannedDate = plannedDate;
     }
 
-    public int getLeaderId() {
-        return leaderId;
+    public Astronaut getLeader() {
+        return leader;
     }
 
-    public void setLeaderId(int leaderId) {
-        this.leaderId = leaderId;
+    public void setLeaderId(Astronaut leader) {
+        this.leader = leader;
     }
 
     @Override
@@ -68,7 +68,7 @@ public class Assignment {
                 ", astronaut=" + astronaut +
                 ", rocket=" + rocket +
                 ", plannedDate=" + plannedDate +
-                ", leaderId=" + leaderId +
+                ", leader=" + leader.getName() +
                 '}';
     }
 

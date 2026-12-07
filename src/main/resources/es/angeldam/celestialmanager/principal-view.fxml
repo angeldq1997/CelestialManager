@@ -12,5 +12,8 @@
         <Tab fx:id="astronautTab" closable="false" text="Astronauts">
             <fx:include source="astronaut-view.fxml"/>
         </Tab>
+        <Tab fx:id="assignmentTab" closable="false" text="Assignments">
+            <fx:include source="assignment-view.fxml"/>
+        </Tab>
     </tabs>
 </TabPane>

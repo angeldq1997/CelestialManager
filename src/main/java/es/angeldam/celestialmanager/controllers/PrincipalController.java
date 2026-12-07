@@ -12,6 +12,7 @@ public class PrincipalController {
     @FXML public Tab illustratorTab;
     public Tab celestialBodyTab;
     public Tab astronautTab;
+    public Tab assignmentTab;
 
     /**
      * Method that will initiate by default when the view is called, it hides the tabs to the normal user
