@@ -4,97 +4,91 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="600.0" prefWidth="1300.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="es.angeldam.celestialmanager.controllers.SecondaryControllerCelestialBody">
+<BorderPane prefHeight="600.0" prefWidth="1300.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.angeldam.celestialmanager.controllers.secondaries.SecondaryControllerCelestialBody">
     <center>
         <ScrollPane BorderPane.alignment="TOP_CENTER">
-            <content>
-                <TableView fx:id="celestialBodyTable" prefHeight="400.0" prefWidth="1163.0">
-                    <columns>
-                        <TableColumn fx:id="cBNameCol" prefWidth="327.80000495910645" text="Name" />
-                        <TableColumn fx:id="cBMassCol" prefWidth="214.19998168945312" text="Mass" />
-                        <TableColumn fx:id="cBRadiusCol" prefWidth="226.5999755859375" text="Radius" />
-                        <TableColumn fx:id="cBOrbitCol" prefWidth="139.20001220703125" text="Orbit" />
-                        <TableColumn fx:id="cBCategoryCol" prefWidth="261.0" text="Category" />
-                    </columns>
-                </TableView>
-            </content>
             <padding>
                 <Insets left="12.0" />
             </padding>
+            <TableView fx:id="celestialBodyTable" prefHeight="400.0" prefWidth="1163.0">
+                <columns>
+                    <TableColumn fx:id="cBNameCol" prefWidth="280.999981880188" text="Name" />
+                    <TableColumn fx:id="cBMassCol" prefWidth="229.39996337890625" text="Mass" />
+                    <TableColumn fx:id="cBRadiusCol" prefWidth="248.2000732421875" text="Radius" />
+                    <TableColumn fx:id="cBOrbitCol" prefWidth="139.2000732421875" text="Orbit" />
+                    <TableColumn fx:id="cBCategoryCol" prefWidth="260.79986572265625" text="Category" />
+                </columns>
+            </TableView>
         </ScrollPane>
     </center>
     <top>
         <VBox alignment="CENTER" spacing="12.0" BorderPane.alignment="CENTER">
             <BorderPane.margin>
-                <Insets/>
+                <Insets />
             </BorderPane.margin>
             <HBox alignment="CENTER" VBox.vgrow="NEVER">
                 <padding>
-                    <Insets top="12.0"/>
+                    <Insets top="12.0" />
                 </padding>
                 <VBox.margin>
-                    <Insets right="5.0"/>
+                    <Insets right="5.0" />
                 </VBox.margin>
-                <Button fx:id="searchButton" disable="true" mnemonicParsing="false"
-                        onAction="#searchCelestialBodies" text="Search">
+                <Button fx:id="searchButton" disable="true" mnemonicParsing="false" onAction="#searchCelestialBodies" text="Search">
                     <HBox.margin>
-                        <Insets right="12.0"/>
+                        <Insets right="12.0" />
                     </HBox.margin>
                 </Button>
                 <TextField fx:id="searchCelestialBodyField" disable="true">
                     <HBox.margin>
-                        <Insets right="10.0"/>
+                        <Insets right="10.0" />
                     </HBox.margin>
                 </TextField>
-                <Button fx:id="updateCelestialBodyButton" mnemonicParsing="false" onAction="#updateCelestialBody"
-                        text="Edit Celestial Body">
+                <Button fx:id="updateCelestialBodyButton" mnemonicParsing="false" onAction="#updateCelestialBody" text="Update Celestial Body">
                     <HBox.margin>
-                        <Insets right="10.0"/>
+                        <Insets right="10.0" />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="removeCelestialBodyButton" mnemonicParsing="false" onAction="#removeCelestialBody"
-                        text="Remove Celestial Body">
+                <Button fx:id="removeCelestialBodyButton" mnemonicParsing="false" onAction="#removeCelestialBody" text="Remove Celestial Body">
                     <HBox.margin>
-                        <Insets right="10.0"/>
+                        <Insets right="10.0" />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="saveCelestialBodyButton" mnemonicParsing="false" onAction="#saveCelestialBody"
-                        text="Add Board Game">
+                <Button fx:id="saveCelestialBodyButton" mnemonicParsing="false" onAction="#saveCelestialBody" text="Save Celestial Body">
                     <HBox.margin>
-                        <Insets right="10.0"/>
+                        <Insets right="10.0" />
                     </HBox.margin>
                 </Button>
             </HBox>
             <HBox alignment="CENTER">
                 <padding>
-                    <Insets bottom="12.0"/>
+                    <Insets bottom="12.0" />
                 </padding>
                 <RadioButton fx:id="nameRadio" mnemonicParsing="false" text="Name">
                     <HBox.margin>
-                        <Insets right="12.0"/>
+                        <Insets right="12.0" />
                     </HBox.margin>
                     <toggleGroup>
-                        <ToggleGroup fx:id="filter"/>
+                        <ToggleGroup fx:id="filter" />
                     </toggleGroup>
                 </RadioButton>
                 <RadioButton fx:id="massRadio" mnemonicParsing="false" text="Mass" toggleGroup="$filter">
                     <HBox.margin>
-                        <Insets right="12.0"/>
+                        <Insets right="12.0" />
                     </HBox.margin>
                 </RadioButton>
                 <RadioButton fx:id="radiusRadio" mnemonicParsing="false" text="Radius" toggleGroup="$filter">
                     <HBox.margin>
-                        <Insets right="12.0"/>
+                        <Insets right="12.0" />
                     </HBox.margin>
                 </RadioButton>
                 <RadioButton fx:id="orbitRadio" mnemonicParsing="false" text="Orbit" toggleGroup="$filter">
                     <HBox.margin>
-                        <Insets right="12.0"/>
+                        <Insets right="12.0" />
                     </HBox.margin>
                 </RadioButton>
                 <RadioButton fx:id="categoryRadio" mnemonicParsing="false" text="Category" toggleGroup="$filter">
                     <HBox.margin>
-                        <Insets right="12.0"/>
+                        <Insets right="12.0" />
                     </HBox.margin>
                 </RadioButton>
             </HBox>

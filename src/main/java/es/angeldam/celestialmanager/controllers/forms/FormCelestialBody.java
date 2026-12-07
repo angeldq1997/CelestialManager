@@ -1,4 +1,4 @@
-package es.angeldam.celestialmanager.controllers;
+package es.angeldam.celestialmanager.controllers.forms;
 
 import es.angeldam.celestialmanager.model.DAO.CelestialBodyDAO;
 import es.angeldam.celestialmanager.model.entity.CelestialBody;

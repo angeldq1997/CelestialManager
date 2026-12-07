@@ -5,7 +5,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10" styleClass="panel-box" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.angeldam.celestialmanager.controllers.FormCelestialBody">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10" styleClass="panel-box" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.angeldam.celestialmanager.controllers.forms.FormCelestialBody">
 
     <padding>
         <Insets bottom="15" left="15" right="15" top="15" />
@@ -28,14 +28,14 @@
 
         <Label styleClass="field-label" text="Mass:" GridPane.rowIndex="1" />
         <Label styleClass="field-label" text="Radius:" GridPane.rowIndex="2" />
-        <Label styleClass="field-label" text="Orbit:" GridPane.rowIndex="3" />
-        <Label styleClass="field-label" text="Category:" GridPane.rowIndex="4" />
+        <Label styleClass="field-label" text="Category:" GridPane.rowIndex="3" />
+        <Label styleClass="field-label" text="Orbit:" GridPane.rowIndex="4" />
 
         <TextField fx:id="txtName" promptText="Enter a name" GridPane.columnIndex="1" GridPane.rowIndex="0" />
         <TextField fx:id="txtMass" promptText="Enter mass" GridPane.columnIndex="1" GridPane.rowIndex="1" />
         <TextField fx:id="txtRadius" promptText="Enter radius" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-          <ComboBox fx:id="cmbCategory" minHeight="-Infinity" minWidth="-Infinity" promptText="Select Category" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-          <ComboBox fx:id="cmbOrbit" minHeight="-Infinity" minWidth="-Infinity" promptText="Select Orbit" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+          <ComboBox fx:id="cmbCategory" minHeight="-Infinity" minWidth="-Infinity" promptText="Select Category" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+          <ComboBox fx:id="cmbOrbit" minHeight="-Infinity" minWidth="-Infinity" promptText="Select Orbit" GridPane.columnIndex="1" GridPane.rowIndex="4" />
         <rowConstraints>
             <RowConstraints />
             <RowConstraints />

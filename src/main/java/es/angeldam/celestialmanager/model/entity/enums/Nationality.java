@@ -1,12 +1,12 @@
 package es.angeldam.celestialmanager.model.entity.enums;
 
 public enum Nationality {
-    AMERICAN,
-    RUSSIAN,
-    JAPANESE,
-    CHINESE,
-    GERMAN,
-    CANADIAN,
-    FRENCH,
-    ITALIAN
+    American,
+    Russian,
+    Japanese,
+    Chinese,
+    German,
+    Canadian,
+    French,
+    Italian
 }

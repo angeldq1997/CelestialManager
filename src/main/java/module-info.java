@@ -19,4 +19,8 @@ module es.angeldam.celestialmanager {
 
     exports es.angeldam.celestialmanager.utils;
     exports es.angeldam.celestialmanager.model.entity.enums;
+    exports es.angeldam.celestialmanager.controllers.forms;
+    opens es.angeldam.celestialmanager.controllers.forms to javafx.fxml;
+    exports es.angeldam.celestialmanager.controllers.secondaries;
+    opens es.angeldam.celestialmanager.controllers.secondaries to javafx.fxml;
 }

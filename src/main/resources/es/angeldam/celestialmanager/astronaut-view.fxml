@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="600.0" prefWidth="1300.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.angeldam.celestialmanager.controllers.secondaries.SecondaryControllerAstronaut">
+    <center>
+        <ScrollPane BorderPane.alignment="TOP_CENTER">
+            <padding>
+                <Insets left="12.0" />
+            </padding>
+            <TableView fx:id="astronautTable" prefHeight="400.0" prefWidth="1163.0">
+                <columns>
+                    <TableColumn fx:id="aNameCol" prefWidth="527.0" text="Name" />
+                    <TableColumn fx:id="aNationalityCol" prefWidth="276.20001220703125" text="Nationality" />
+                    <TableColumn fx:id="aOnActiveCol" prefWidth="147.99993896484375" text="On active" />
+                    <TableColumn fx:id="aTrainingCompleteCol" prefWidth="207.199951171875" text="Training complete" />
+                </columns>
+            </TableView>
+        </ScrollPane>
+    </center>
+    <top>
+        <VBox alignment="CENTER" spacing="12.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets />
+            </BorderPane.margin>
+            <HBox alignment="CENTER" VBox.vgrow="NEVER">
+                <padding>
+                    <Insets top="12.0" />
+                </padding>
+                <VBox.margin>
+                    <Insets right="5.0" />
+                </VBox.margin>
+                <Button fx:id="searchButton" disable="true" mnemonicParsing="false" onAction="#searchAstronauts" text="Search">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </Button>
+                <TextField fx:id="searchAstronautField" disable="true">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </TextField>
+                <Button fx:id="updateAstronautButton" mnemonicParsing="false" onAction="#updateAstronaut" text="Update Astronaut">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="removeAstronautButton" mnemonicParsing="false" onAction="#removeAstronaut" text="Remove Astronaut">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="saveAstronautButton" mnemonicParsing="false" onAction="#saveAstronaut" text="Save Astronaut">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+            </HBox>
+            <HBox alignment="CENTER">
+                <padding>
+                    <Insets bottom="12.0" />
+                </padding>
+                <RadioButton fx:id="nameRadio" mnemonicParsing="false" text="Name">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="filter" />
+                    </toggleGroup>
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+                <RadioButton fx:id="nationalityRadio" mnemonicParsing="false" text="Nationality" toggleGroup="$filter">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+                <RadioButton fx:id="onActiveRadio" mnemonicParsing="false" text="On active" toggleGroup="$filter">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+                <RadioButton fx:id="trainingCompleteRadio" mnemonicParsing="false" text="Training Complete" toggleGroup="$filter">
+                    <HBox.margin>
+                        <Insets right="12.0" />
+                    </HBox.margin>
+                </RadioButton>
+            </HBox>
+        </VBox>
+    </top>
+</BorderPane>

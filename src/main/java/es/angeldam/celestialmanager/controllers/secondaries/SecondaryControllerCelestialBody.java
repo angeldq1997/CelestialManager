@@ -1,6 +1,7 @@
-package es.angeldam.celestialmanager.controllers;
+package es.angeldam.celestialmanager.controllers.secondaries;
 
 import es.angeldam.celestialmanager.CelestialManagerApplication;
+import es.angeldam.celestialmanager.controllers.forms.FormCelestialBody;
 import es.angeldam.celestialmanager.model.DAO.CelestialBodyDAO;
 import es.angeldam.celestialmanager.model.connection.ConnectionBD;
 import es.angeldam.celestialmanager.model.entity.CelestialBody;
@@ -43,6 +44,7 @@ public class SecondaryControllerCelestialBody {
     @FXML public Button updateCelestialBodyButton;
     @FXML public Button removeCelestialBodyButton;
     @FXML public Button saveCelestialBodyButton;
+
     private final CelestialBodyDAO celestialBodyDAO = new CelestialBodyDAO();
 
     /**

@@ -7,9 +7,10 @@
          xmlns:fx="http://javafx.com/fxml" fx:controller="es.angeldam.celestialmanager.controllers.PrincipalController">
     <tabs>
         <Tab fx:id="celestialBodyTab" closable="false" text="Celestial Bodies">
-            <content>
-                <fx:include source="celestialBody-view.fxml"/>
-            </content>
+            <fx:include source="celestialBody-view.fxml"/>
+        </Tab>
+        <Tab fx:id="astronautTab" closable="false" text="Astronauts">
+            <fx:include source="astronaut-view.fxml"/>
         </Tab>
     </tabs>
 </TabPane>

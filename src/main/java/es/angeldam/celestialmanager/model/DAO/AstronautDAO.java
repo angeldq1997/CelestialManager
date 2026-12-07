@@ -21,6 +21,8 @@ public class AstronautDAO {
 
     private static final String SQL_DELETE = "DELETE FROM Astronaut WHERE idAstronaut = '?'";
 
+    private static final String SQL_GET_LIKE = "SELECT * FROM Astronaut WHERE name LIKE = '%?%'";
+
     public Astronaut getByID(int idAstronaut) throws SQLException {
         Astronaut astronaut = null;
         Connection conn = ConnectionBD.getConnection();
@@ -113,5 +115,28 @@ public class AstronautDAO {
             removed = true;
         }
         return removed;
+    }
+
+    public List<Astronaut> getWithPartialName(String text) throws SQLException {
+        List<Astronaut> astronauts = new ArrayList<>();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return astronauts;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_LIKE)) {
+            ps.setString(1, text);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Astronaut astronaut = new Astronaut(
+                        rs.getInt("idAstronaut"),
+                        rs.getString("name"),
+                        Nationality.valueOf(rs.getString("nationality")),
+                        rs.getBoolean("onActive"),
+                        rs.getBoolean("training_complete")
+                );
+                astronauts.add(astronaut);
+            }
+        }
+        return astronauts;
     }
 }

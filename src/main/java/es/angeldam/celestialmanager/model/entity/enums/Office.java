@@ -1,13 +1,13 @@
 package es.angeldam.celestialmanager.model.entity.enums;
 
 public enum Office {
-    CIESS,
-    GREIFSWALDER,
-    ANDOYA,
-    PLESETSK,
-    WHITE_SANDS,
-    POKER_FLAT,
-    CHURCHILL,
-    NELLIS,
-    VANDERBERG
+    CIEES,
+    Greifswalder,
+    Andoya,
+    Plesetsk,
+    White_Sands,
+    Poker_Flat,
+    Churchill,
+    Nellis,
+    Vandenberg
 }
