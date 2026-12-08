@@ -60,7 +60,7 @@ public class SecondaryControllerTakeOff {
     public void configureTakeOffTable(List<TakeOff> takeOffs) {
         if( takeOffs == null || takeOffs.isEmpty() || takeOffs.getFirst() == null ){
             takeOffTable.setPlaceholder(new Label("There aren't take-offs to show"));
-            Utils.alert(Alert.AlertType.ERROR, "DATABASE ERROR", "The astronomy database couldn't get any results", "There aren't take offs to show");
+            Utils.alert(Alert.AlertType.ERROR, "DATABASE ERROR", "The astronomy database couldn't get any results", "There aren't take-offs to show");
         }else {
             tProjectCol.setCellValueFactory(new PropertyValueFactory<>("project"));
             tRocketCol.setCellValueFactory(new PropertyValueFactory<>("rocket"));

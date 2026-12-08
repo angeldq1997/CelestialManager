@@ -27,6 +27,15 @@ public class AstronautDAO {
 
     private static final String SQL_GET_ON_ACTIVE_STATE = "SELECT * FROM Astronaut WHERE onActive = ?";
 
+    private static final String SQL_ASTRONAUTS_WITHOUT_ROCKET = "SELECT a.* FROM astronaut a" +
+            "LEFT JOIN assign ON assign.idAstronaut = a.idAstronaut WHERE assign.idRocket IS NULL";
+
+    private static final String SQL_ASTRONAUTS_WITH_NATIONALITY = "SELECT * FROM Astronaut WHERE nationality = ?";
+
+    public List<Astronaut> getAll() throws SQLException {
+        return getSpecifiedSQLQueryStatement(SQL_GET_ALL);
+    }
+
     public Astronaut getByID(int idAstronaut) throws SQLException {
         Astronaut astronaut = null;
         Connection conn = ConnectionBD.getConnection();
@@ -47,28 +56,6 @@ public class AstronautDAO {
             }
         }
         return astronaut;
-    }
-
-    public List<Astronaut> getAll() throws SQLException {
-        List<Astronaut> astronauts = new ArrayList<>();
-        Connection conn = ConnectionBD.getConnection();
-        if (conn == null) {
-            return astronauts;
-        }
-        try (Statement st = conn.createStatement()) {
-            ResultSet rs = st.executeQuery(SQL_GET_ALL);
-            while (rs.next()) {
-                Astronaut astronaut = new Astronaut(
-                        rs.getInt("idAstronaut"),
-                        rs.getString("name"),
-                        Nationality.valueOf(rs.getString("nationality")),
-                        rs.getBoolean("onActive"),
-                        rs.getBoolean("training_complete")
-                );
-                astronauts.add(astronaut);
-            }
-        }
-        return astronauts;
     }
 
     public boolean save(Astronaut astronaut) throws SQLException {
@@ -133,7 +120,15 @@ public class AstronautDAO {
         return getSpecifiedSQLWithBoolean(SQL_GET_TRAINING_COMPLETE_STATE, state);
     }
 
-    public List<Astronaut> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {
+    public List<Astronaut> getWithNationality(String nationality) throws SQLException {
+        return getSpecifiedSQL(SQL_ASTRONAUTS_WITH_NATIONALITY, nationality);
+    }
+
+    public List<Astronaut> getWithoutRocketAssigned() throws SQLException {
+        return getSpecifiedSQLQueryStatement(SQL_ASTRONAUTS_WITHOUT_ROCKET);
+    }
+
+    private List<Astronaut> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {
         List<Astronaut> astronauts = new ArrayList<>();
         Connection conn = ConnectionBD.getConnection();
         if (conn == null) {
@@ -156,7 +151,7 @@ public class AstronautDAO {
         return astronauts;
     }
 
-    public List<Astronaut> getSpecifiedSQLWithBoolean(String SQL_QUERY, boolean state) throws SQLException {
+    private List<Astronaut> getSpecifiedSQLWithBoolean(String SQL_QUERY, boolean state) throws SQLException {
         List<Astronaut> astronauts = new ArrayList<>();
         Connection conn = ConnectionBD.getConnection();
         if (conn == null) {
@@ -165,6 +160,28 @@ public class AstronautDAO {
         try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
             ps.setBoolean(1, state);
             ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Astronaut astronaut = new Astronaut(
+                        rs.getInt("idAstronaut"),
+                        rs.getString("name"),
+                        Nationality.valueOf(rs.getString("nationality")),
+                        rs.getBoolean("onActive"),
+                        rs.getBoolean("training_complete")
+                );
+                astronauts.add(astronaut);
+            }
+        }
+        return astronauts;
+    }
+
+    private List<Astronaut> getSpecifiedSQLQueryStatement(String SQL_QUERY_WITHOUT_Q_MARKS) throws SQLException {
+        List<Astronaut> astronauts = new ArrayList<>();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return astronauts;
+        }
+        try (Statement st = conn.createStatement()) {
+            ResultSet rs = st.executeQuery(SQL_QUERY_WITHOUT_Q_MARKS);
             while (rs.next()) {
                 Astronaut astronaut = new Astronaut(
                         rs.getInt("idAstronaut"),

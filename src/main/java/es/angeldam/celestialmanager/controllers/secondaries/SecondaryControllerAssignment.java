@@ -3,7 +3,6 @@ package es.angeldam.celestialmanager.controllers.secondaries;
 import es.angeldam.celestialmanager.CelestialManagerApplication;
 import es.angeldam.celestialmanager.controllers.forms.FormAssignment;
 import es.angeldam.celestialmanager.model.DAO.AssignmentDAO;
-import es.angeldam.celestialmanager.model.DAO.AstronautDAO;
 import es.angeldam.celestialmanager.model.connection.ConnectionBD;
 import es.angeldam.celestialmanager.model.entity.Assignment;
 import es.angeldam.celestialmanager.utils.Utils;
@@ -145,8 +144,6 @@ public class SecondaryControllerAssignment {
         Optional<ButtonType> answer = Utils.alert(Alert.AlertType.CONFIRMATION, "Confirm Delete", "Confirm Delete on assignment", "Are you sure you want to remove: " + assignment.getIdAssignment() + "?");
         if (answer.isPresent() && answer.get() == ButtonType.OK) {
             try {
-                int idAssignment = assignmentTable.getSelectionModel().getSelectedItem().getIdAssignment();
-
                 if ( assignmentDAO.remove(assignment) ){
                     assignmentTable.getItems().remove(assignment);
                     assignmentTable.getSelectionModel().clearSelection();
@@ -159,22 +156,22 @@ public class SecondaryControllerAssignment {
 
     public void searchAssignments(ActionEvent actionEvent) {
         try {
-            List<Assignment> assignmentList = new ArrayList<>();
-            assignmentList = getListWithFilter(assignmentList);
+            List<Assignment> assignmentList = getListWithFilter();
 
-            if (! assignmentList.isEmpty()){
+            if ( assignmentList.isEmpty() ){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND DATA", "Couldn't find data specified with text: " + searchAssignmentField.getText(), "Please try again with another text");
+            } else {
                 ObservableList<Assignment> astronautObservableList = FXCollections.observableArrayList(assignmentList);
                 assignmentTable.setItems(astronautObservableList);
-
-            } else {
-                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND DATA", "Couldn't find data specified with text: " + searchAssignmentField.getText(), "Please try again with another text");
             }
         } catch (Exception e) {
             Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND SEARCH", "You entered: " + searchAssignmentField.getText() + " it produced an exception", e.getMessage());
         }
     }
 
-    private List<Assignment> getListWithFilter(List<Assignment> assignmentList) throws SQLException {
+    private List<Assignment> getListWithFilter() throws SQLException {
+        List<Assignment> assignmentList = new ArrayList<>();
+
         if (filter.getSelectedToggle() == null ) {
             Utils.alert(Alert.AlertType.ERROR, "ERROR, RADIO NOT SELECTED", "You have to select a radio: ", "Please try again selecting one");
 

@@ -31,7 +31,6 @@ public class AssignmentDAO {
     private static final String SQL_GET_ALL_WITH_LEADER = "SELECT assign.* " +
             "FROM assign INNER JOIN Astronaut lead ON lead.idAstronaut = assign.leaderID WHERE lead.name LIKE ?";
 
-
     public Assignment getByID(int idAssignment) throws SQLException {
         Assignment assignment = null;
         AstronautDAO astronautDAO = new AstronautDAO();
@@ -57,27 +56,7 @@ public class AssignmentDAO {
     }
 
     public List<Assignment> getAll() throws SQLException {
-        List<Assignment> assignments = new ArrayList<>();
-        AstronautDAO astronautDAO = new AstronautDAO();
-        RocketDAO rocketDAO = new RocketDAO();
-        Connection conn = ConnectionBD.getConnection();
-        if (conn == null) {
-            return assignments;
-        }
-        try (Statement st = conn.createStatement()) {
-            ResultSet rs = st.executeQuery(SQL_GET_ALL);
-            while (rs.next()) {
-                Assignment assignment = new Assignment(
-                        rs.getInt("idAssignment"),
-                        astronautDAO.getByID ( rs.getInt("idAstronaut")),
-                        rocketDAO.getByID ( rs.getInt("idRocket")),
-                        rs.getDate("plannedDate"),
-                        astronautDAO.getByID( rs.getInt("leaderID"))
-                );
-                assignments.add(assignment);
-            }
-        }
-        return assignments;
+        return getSpecifiedSQLStatement(SQL_GET_ALL);
     }
 
     public boolean save(Assignment assignment) throws SQLException {
@@ -146,7 +125,7 @@ public class AssignmentDAO {
         return getSpecifiedSQLWithDate(SQL_GET_ALL_WITH_DATE, date);
     }
 
-    public List<Assignment> getSpecifiedSQLWithInt(String SQL_QUERY , int id) throws SQLException {
+    private List<Assignment> getSpecifiedSQLWithInt(String SQL_QUERY , int id) throws SQLException {
         List<Assignment> assignments = new ArrayList<>();
         AstronautDAO astronautDAO = new AstronautDAO();
         RocketDAO rocketDAO = new RocketDAO();
@@ -171,7 +150,7 @@ public class AssignmentDAO {
         return assignments;
     }
 
-    public List<Assignment> getSpecifiedSQL(String SQL_QUERY , String text) throws SQLException {
+    private List<Assignment> getSpecifiedSQL(String SQL_QUERY , String text) throws SQLException {
         List<Assignment> assignments = new ArrayList<>();
         AstronautDAO astronautDAO = new AstronautDAO();
         RocketDAO rocketDAO = new RocketDAO();
@@ -196,7 +175,7 @@ public class AssignmentDAO {
         return assignments;
     }
 
-    public List<Assignment> getSpecifiedSQLWithDate(String SQL_QUERY , Date date) throws SQLException {
+    private List<Assignment> getSpecifiedSQLWithDate(String SQL_QUERY , Date date) throws SQLException {
         List<Assignment> assignments = new ArrayList<>();
         AstronautDAO astronautDAO = new AstronautDAO();
         RocketDAO rocketDAO = new RocketDAO();
@@ -207,6 +186,30 @@ public class AssignmentDAO {
         try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
             ps.setDate(1, date);
             ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Assignment assignment = new Assignment(
+                        rs.getInt("idAssignment"),
+                        astronautDAO.getByID ( rs.getInt("idAstronaut")),
+                        rocketDAO.getByID ( rs.getInt("idRocket")),
+                        rs.getDate("plannedDate"),
+                        astronautDAO.getByID( rs.getInt("leaderID"))
+                );
+                assignments.add(assignment);
+            }
+        }
+        return assignments;
+    }
+
+    private List<Assignment> getSpecifiedSQLStatement(String SQL_QUERY_WITHOUT_Q_MARKS) throws SQLException {
+        List<Assignment> assignments = new ArrayList<>();
+        AstronautDAO astronautDAO = new AstronautDAO();
+        RocketDAO rocketDAO = new RocketDAO();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return assignments;
+        }
+        try (Statement st = conn.createStatement()) {
+            ResultSet rs = st.executeQuery(SQL_QUERY_WITHOUT_Q_MARKS);
             while (rs.next()) {
                 Assignment assignment = new Assignment(
                         rs.getInt("idAssignment"),

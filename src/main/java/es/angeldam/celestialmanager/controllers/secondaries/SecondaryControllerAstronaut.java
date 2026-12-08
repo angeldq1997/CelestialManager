@@ -19,6 +19,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -160,15 +161,50 @@ public class SecondaryControllerAstronaut {
 
     public void searchAstronauts(ActionEvent actionEvent) {
         try {
-            List<Astronaut> astronautList = astronautDAO.getWithPartialName(searchAstronautField.getText());
-            if (! astronautList.isEmpty()){
+            List<Astronaut> astronautList = getListWithFilter();
+
+            if ( astronautList.isEmpty() ){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND DATA", "Couldn't find data specified with text: " + searchAstronautField.getText(), "Please try again with another text");
+            } else {
                 ObservableList<Astronaut> astronautObservableList = FXCollections.observableArrayList(astronautList);
                 astronautTable.setItems(astronautObservableList);
-            }else{
-                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Couldn't find astronaut specified with name: " + searchAstronautField.getText(), "Please try again with another text");
             }
         } catch (Exception e) {
-            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Astronaut with name: " + searchAstronautField.getText() + " produced an exception", e.getMessage());
+            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND SEARCH", "You entered: " + searchAstronautField.getText() + " it produced an exception", e.getMessage());
         }
+    }
+
+    private List<Astronaut> getListWithFilter() throws SQLException {
+        List<Astronaut> astronautList = new ArrayList<>();
+        if (filter.getSelectedToggle() == null ) {
+            Utils.alert(Alert.AlertType.ERROR, "ERROR, RADIO NOT SELECTED", "You have to select a radio: ", "Please try again selecting one");
+
+        }else if (filter.getSelectedToggle() == nameRadio){
+            astronautList = astronautDAO.getWithPartialName(searchAstronautField.getText());
+
+        } else if (filter.getSelectedToggle() == nationalityRadio){
+            astronautList = astronautDAO.getWithNationality(String.valueOf(searchAstronautField.getText()));
+
+        } else if (filter.getSelectedToggle() == onActiveRadio){
+            if (searchAstronautField.getText().isEmpty()){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter if training is complete: ", "Please try again entering a response");
+            } else {
+                astronautList = astronautDAO.getOnActive(checkBoolean(searchAstronautField.getText()));
+            }
+
+        } else if (filter.getSelectedToggle() == trainingCompleteRadio){
+            if (searchAstronautField.getText().isEmpty()){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter if astronaut is active: ", "Please try again entering a response");
+            } else {
+                astronautList = astronautDAO.getTrainingComplete(checkBoolean(searchAstronautField.getText()));
+            }
+        }
+        return astronautList;
+    }
+
+    private boolean checkBoolean(String text){
+        return text.equalsIgnoreCase("yes")
+                || text.equalsIgnoreCase("t")
+                || text.equalsIgnoreCase("true");
     }
 }
