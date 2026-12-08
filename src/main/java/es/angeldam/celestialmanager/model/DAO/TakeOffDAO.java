@@ -25,6 +25,12 @@ public class TakeOffDAO {
 
     private static final String SQL_RETURN_DATE = "SELECT * FROM takeOff WHERE returnDate = ?";
 
+    private static final String SQL_ROCKET_LIKE = "SELECT * FROM takeOff t " +
+            "INNER JOIN Rocket r ON t.idRocket = r.idRocket WHERE r.name LIKE ?";
+
+    private static final String SQL_PROJECT_OFFICE = "SELECT * FROM takeOff t " +
+            "INNER JOIN Project p ON t.idProject = p.idProject WHERE p.objective LIKE  ?";
+
     public TakeOff getByID(int idTakeOff) throws SQLException {
         TakeOff project = null;
         ProjectDAO projectDAO = new ProjectDAO();
@@ -129,6 +135,14 @@ public class TakeOffDAO {
 
     public List<TakeOff> getWithTakeOffDate(Date date) throws SQLException {
         return getSpecifiedSQLWithDate(SQL_TAKE_OFF_DATE, date);
+    }
+
+    public List<TakeOff> getRocketLike(String name) throws SQLException {
+        return getSpecifiedSQL(SQL_TAKE_OFF_DATE, name);
+    }
+
+    public List<TakeOff> getProjectObjectiveLike(String content) throws SQLException {
+        return getSpecifiedSQL(SQL_TAKE_OFF_DATE, content);
     }
 
     public List<TakeOff> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {

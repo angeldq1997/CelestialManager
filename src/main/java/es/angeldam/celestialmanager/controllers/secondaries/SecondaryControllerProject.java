@@ -19,7 +19,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.sql.Date;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -153,15 +155,34 @@ public class SecondaryControllerProject {
 
     public void searchProjects(ActionEvent actionEvent) {
         try {
-            List<Project> projectList = projectDAO.getObjectiveContains(searchProjectField.getText());
-            if (! projectList.isEmpty()){
+            List<Project> projectList = getListWithFilter();
+
+            if ( projectList.isEmpty()){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND PROJECTS", "Couldn't find project specified with name: " + searchProjectField.getText(), "Please try again with another text");
+
+            }else{
                 ObservableList<Project> projectObservableList = FXCollections.observableArrayList(projectList);
                 projectTable.setItems(projectObservableList);
-            }else{
-                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND PROJECTS", "Couldn't find project specified with name: " + searchProjectField.getText(), "Please try again with another text");
             }
         } catch (Exception e) {
             Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND PROJECTS", "Project body with name: " + searchProjectField.getText() + " produced an exception", e.getMessage());
         }
+    }
+
+    private List<Project> getListWithFilter() throws SQLException {
+        List<Project> projectList = new ArrayList<>();
+        if (filter.getSelectedToggle() == null ) {
+            Utils.alert(Alert.AlertType.ERROR, "ERROR, RADIO NOT SELECTED", "You have to select a radio: ", "Please try again selecting one");
+
+        }else if (filter.getSelectedToggle() == celestialBodyRadio){
+            projectList = projectDAO.getCelestialBodyNameLike(searchProjectField.getText());
+
+        } else if (filter.getSelectedToggle() == objectiveRadio){
+            projectList = projectDAO.getObjectiveLike(searchProjectField.getText());
+
+        } else if (filter.getSelectedToggle() == officeRadio){
+            projectList = projectDAO.getByOffice(searchProjectField.getText());
+        }
+        return projectList;
     }
 }

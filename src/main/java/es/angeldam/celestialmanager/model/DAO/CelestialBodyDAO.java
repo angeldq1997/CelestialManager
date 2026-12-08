@@ -22,7 +22,17 @@ public class CelestialBodyDAO {
 
     private static final String SQL_DELETE = "DELETE FROM CelestialBody WHERE celestialBodyName = ?";
 
-    private static final String SQL_GET_LIKE = "SELECT * FROM CelestialBody WHERE celestialBodyName LIKE ?" ;
+    private static final String SQL_NAME_LIKE = "SELECT * FROM CelestialBody WHERE celestialBodyName LIKE ?";
+
+    private static final String SQL_MASS_MORE_THAN = "SELECT * FROM CelestialBody WHERE mass > ?";
+    private static final String SQL_MASS_LESS_THAN = "SELECT * FROM CelestialBody WHERE mass < ?";
+
+    private static final String SQL_RADIUS_MORE_THAN = "SELECT * FROM CelestialBody WHERE radius > ?";
+    private static final String SQL_RADIUS_LESS_THAN = "SELECT * FROM CelestialBody WHERE radius < ?";
+
+    private static final String SQL_ORBIT = "SELECT * FROM CelestialBody WHERE orbit = ?";
+
+    private static final String SQL_CATEGORY = "SELECT * FROM CelestialBody WHERE category = ?";
 
     public CelestialBody getByID(String celestialBodyName) throws SQLException {
         CelestialBody celestialBody = null;
@@ -36,8 +46,8 @@ public class CelestialBodyDAO {
             if ( rs.next() ){
                 celestialBody = new CelestialBody(
                         rs.getString("celestialBodyName"),
-                        rs.getDouble("radius"),
-                        rs.getDouble("mass"),
+                        rs.getInt("radius"),
+                        rs.getInt("mass"),
                         Category.valueOf(rs.getString("category")),
                         Orbit.valueOf(rs.getString("orbit"))
                 );
@@ -57,8 +67,8 @@ public class CelestialBodyDAO {
             while ( rs.next() ){
                 CelestialBody celestialBody = new CelestialBody(
                         rs.getString("celestialBodyName"),
-                        rs.getDouble("mass"),
-                        rs.getDouble("radius"),
+                        rs.getInt("mass"),
+                        rs.getInt("radius"),
                         Category.valueOf(rs.getString("category")),
                         Orbit.valueOf(rs.getString("orbit"))
                 );
@@ -76,8 +86,8 @@ public class CelestialBodyDAO {
         }
         try ( PreparedStatement ps = conn.prepareStatement(SQL_SAVE) ) {
             ps.setString(1, celestialBody.getCelestialBodyName());
-            ps.setDouble(2, celestialBody.getRadius());
-            ps.setDouble(3, celestialBody.getMass());
+            ps.setInt(2, celestialBody.getRadius());
+            ps.setInt(3, celestialBody.getMass());
             ps.setString(4, celestialBody.getCategory().name());
             ps.setString(5, celestialBody.getOrbit().name());
             if ( ps.executeUpdate() == 0 ){
@@ -95,8 +105,8 @@ public class CelestialBodyDAO {
         }
         try ( PreparedStatement ps = conn.prepareStatement(SQL_UPDATE) ) {
             ps.setString(1, celestialBody.getCelestialBodyName());
-            ps.setDouble(2, celestialBody.getRadius());
-            ps.setDouble(3, celestialBody.getMass());
+            ps.setInt(2, celestialBody.getRadius());
+            ps.setInt(3, celestialBody.getMass());
             ps.setString(4, celestialBody.getCategory().name());
             ps.setString(5, celestialBody.getOrbit().name());
             ps.setString(6, oldCelestialBody.getCelestialBodyName());
@@ -121,30 +131,31 @@ public class CelestialBodyDAO {
     }
 
     public List<CelestialBody> getWithPartialName(String name) throws SQLException {
-        return getSpecifiedSQL(SQL_GET_LIKE, "%"+name+"%");
+        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+name+"%");
     }
 
-    public List<CelestialBody> getSpecifiedSQLPercent(String SQL_QUERY, String text) throws SQLException {
-        List<CelestialBody> celestialBodies = new ArrayList<>();
-        Connection conn = ConnectionBD.getConnection();
-        if (conn == null){
-            return celestialBodies;
-        }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
-            ps.setString(1, "%"+ text +"%");
-            ResultSet rs = ps.executeQuery();
-            while ( rs.next() ){
-                CelestialBody celestialBody = new CelestialBody(
-                        rs.getString("celestialBodyName"),
-                        rs.getDouble("mass"),
-                        rs.getDouble("radius"),
-                        Category.valueOf(rs.getString("category")),
-                        Orbit.valueOf(rs.getString("orbit"))
-                );
-                celestialBodies.add(celestialBody);
-            }
-        }
-        return celestialBodies;
+    public List<CelestialBody> getMassMoreThan(String mass) throws SQLException {
+        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+mass+"%");
+    }
+
+    public List<CelestialBody> getMassLessThan(String mass) throws SQLException {
+        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+mass+"%");
+    }
+
+    public List<CelestialBody> getRadiusMoreThan(String radius) throws SQLException {
+        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+radius+"%");
+    }
+
+    public List<CelestialBody> getRadiusLessThan(String radius) throws SQLException {
+        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+radius+"%");
+    }
+
+    public List<CelestialBody> getByOrbit(String orbit) throws SQLException {
+        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+orbit+"%");
+    }
+
+    public List<CelestialBody> getByCategory(String category) throws SQLException {
+        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+category+"%");
     }
 
     public List<CelestialBody> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {
@@ -159,8 +170,8 @@ public class CelestialBodyDAO {
             while ( rs.next() ){
                 CelestialBody celestialBody = new CelestialBody(
                         rs.getString("celestialBodyName"),
-                        rs.getDouble("mass"),
-                        rs.getDouble("radius"),
+                        rs.getInt("mass"),
+                        rs.getInt("radius"),
                         Category.valueOf(rs.getString("category")),
                         Orbit.valueOf(rs.getString("orbit"))
                 );

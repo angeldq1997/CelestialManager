@@ -4,6 +4,7 @@ import es.angeldam.celestialmanager.CelestialManagerApplication;
 import es.angeldam.celestialmanager.controllers.forms.FormTakeOff;
 import es.angeldam.celestialmanager.model.DAO.TakeOffDAO;
 import es.angeldam.celestialmanager.model.connection.ConnectionBD;
+import es.angeldam.celestialmanager.model.entity.Astronaut;
 import es.angeldam.celestialmanager.model.entity.Project;
 import es.angeldam.celestialmanager.model.entity.Rocket;
 import es.angeldam.celestialmanager.model.entity.TakeOff;
@@ -21,11 +22,11 @@ import javafx.stage.Stage;
 
 import java.sql.Date;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class SecondaryControllerTakeOff {
-
 
     public TableView<TakeOff> takeOffTable;
     public TableColumn<TakeOff, Project> tProjectCol;
@@ -162,15 +163,44 @@ public class SecondaryControllerTakeOff {
 
     public void searchTakeOffs(ActionEvent actionEvent) {
         try {
-            List<TakeOff> takeOffList = takeOffDAO.getWithTakeOffDate(Date.valueOf(searchTakeOffField.getText()));
-            if (! takeOffList.isEmpty()){
+            List<TakeOff> takeOffList = getListWithFilter();
+
+            if ( takeOffList.isEmpty()){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND TAKE-OFF", "Couldn't find take-off specified with name: " + searchTakeOffField.getText(), "Please try again with another text");
+            }else{
                 ObservableList<TakeOff> takeOffObservableList = FXCollections.observableArrayList(takeOffList);
                 takeOffTable.setItems(takeOffObservableList);
-            }else{
-                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND TAKE-OFF", "Couldn't find take-off specified with name: " + searchTakeOffField.getText(), "Please try again with another text");
             }
         } catch (Exception e) {
             Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND TAKE-OFF", "Take-off with name: " + searchTakeOffField.getText() + " produced an exception", e.getMessage());
         }
+    }
+
+    private List<TakeOff> getListWithFilter() throws SQLException {
+        List<TakeOff> takeOffList = new ArrayList<>();
+        if (filter.getSelectedToggle() == null ) {
+            Utils.alert(Alert.AlertType.ERROR, "ERROR, RADIO NOT SELECTED", "You have to select a radio: ", "Please try again selecting one");
+
+        }else if (filter.getSelectedToggle() == rocketRadio){
+            takeOffList = takeOffDAO.getRocketLike(searchTakeOffField.getText());
+
+        } else if (filter.getSelectedToggle() == projectRadio){
+            takeOffList = takeOffDAO.getProjectObjectiveLike(searchTakeOffField.getText());
+
+        } else if (filter.getSelectedToggle() == takeOffRadio){
+            if (searchTakeOffField.getText().isEmpty()){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter a search with format YYYY-MM-DD or DD/MM/YYYY: ", "Please try again entering a date");
+            } else {
+                takeOffList = takeOffDAO.getWithTakeOffDate(Date.valueOf(searchTakeOffField.getText()));
+            }
+
+        } else if (filter.getSelectedToggle() == returnRadio){
+            if (searchTakeOffField.getText().isEmpty()){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter a search with format YYYY-MM-DD or DD/MM/YYYY: ", "Please try again entering a date");
+            } else {
+                takeOffList = takeOffDAO.getWithReturnDate(Date.valueOf(searchTakeOffField.getText()));
+            }
+        }
+        return takeOffList;
     }
 }

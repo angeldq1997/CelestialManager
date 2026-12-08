@@ -5,6 +5,7 @@ import es.angeldam.celestialmanager.controllers.forms.FormRocket;
 import es.angeldam.celestialmanager.model.DAO.RocketDAO;
 import es.angeldam.celestialmanager.model.connection.ConnectionBD;
 import es.angeldam.celestialmanager.model.entity.Rocket;
+import es.angeldam.celestialmanager.model.entity.TakeOff;
 import es.angeldam.celestialmanager.utils.Utils;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -17,7 +18,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.sql.Date;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -152,15 +155,35 @@ public class SecondaryControllerRocket {
 
     public void searchRockets(ActionEvent actionEvent) {
         try {
-            List<Rocket> rocketList = rocketDAO.getWithPartialName(searchRocketField.getText());
-            if (! rocketList.isEmpty()){
+            List<Rocket> rocketList = getListWithFilter();
+                    rocketDAO.getWithPartialName(searchRocketField.getText());
+            if ( rocketList.isEmpty()){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ROCKET", "Couldn't find rocket specified with name: " + searchRocketField.getText(), "Please try again with another text");
+
+            }else{
                 ObservableList<Rocket> rocketObservableList = FXCollections.observableArrayList(rocketList);
                 rocketTable.setItems(rocketObservableList);
-            }else{
-                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ROCKET", "Couldn't find rocket specified with name: " + searchRocketField.getText(), "Please try again with another text");
             }
         } catch (Exception e) {
             Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ROCKET", "Rocket with name: " + searchRocketField.getText() + " produced an exception", e.getMessage());
         }
+    }
+
+    private List<Rocket> getListWithFilter() throws SQLException {
+        List<Rocket> rocketList = new ArrayList<>();
+        if (filter.getSelectedToggle() == null ) {
+            Utils.alert(Alert.AlertType.ERROR, "ERROR, RADIO NOT SELECTED", "You have to select a radio: ", "Please try again selecting one");
+
+        }else if (filter.getSelectedToggle() == nameRadio){
+            rocketList = rocketDAO.getWithPartialName(searchRocketField.getText());
+
+        } else if (filter.getSelectedToggle() == fuelTankRadio){
+            rocketList = rocketDAO.getFuelTankMoreThan(Integer.parseInt(searchRocketField.getText()));
+
+        } else if (filter.getSelectedToggle() == moduleListRadio){
+            rocketList = rocketDAO.getContainsModule(searchRocketField.getText());
+
+        }
+        return rocketList;
     }
 }
