@@ -94,8 +94,8 @@ public class FormCelestialBody {
     public void saveCelestialBody() {
         try{
             String name = txtName.getText();
-            Double mass = Double.valueOf(txtMass.getText());
-            Double radius = Double.valueOf(txtRadius.getText());
+            Integer mass = Integer.valueOf(txtMass.getText());
+            Integer radius = Integer.valueOf(txtRadius.getText());
             Category category = cmbCategory.getValue();
             Orbit orbit = cmbOrbit.getValue();
             CelestialBody celestialBody = new CelestialBody(name, mass, radius, category, orbit);

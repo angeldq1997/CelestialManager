@@ -40,22 +40,22 @@
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <TextField fx:id="searchTakeOffField" disable="true">
+                <TextField fx:id="searchTakeOffField" disable="true" promptText="SEARCH TAKE-OFF">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
                 </TextField>
-                <Button fx:id="updateTakeOffButton" mnemonicParsing="false" onAction="#updateTakeOff" text="Update take off">
+                <Button fx:id="updateTakeOffButton" mnemonicParsing="false" onAction="#updateTakeOff" text="Update take-off">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="removeTakeOffButton" mnemonicParsing="false" onAction="#removeTakeOff" text="Remove take off">
+                <Button fx:id="removeTakeOffButton" mnemonicParsing="false" onAction="#removeTakeOff" text="Remove take-off">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="saveTakeOffButton" mnemonicParsing="false" onAction="#saveTakeOff" text="Save take off">
+                <Button fx:id="saveTakeOffButton" mnemonicParsing="false" onAction="#saveTakeOff" text="Save take-off">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
@@ -75,7 +75,7 @@
                         <Insets />
                     </HBox.margin>
                 </RadioButton>
-                <RadioButton fx:id="takeOffRadio" mnemonicParsing="false" text="Take off date" toggleGroup="$filter">
+                <RadioButton fx:id="takeOffRadio" mnemonicParsing="false" text="Take-off date" toggleGroup="$filter">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>

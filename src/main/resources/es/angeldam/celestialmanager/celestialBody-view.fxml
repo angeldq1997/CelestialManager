@@ -38,7 +38,7 @@
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <TextField fx:id="searchCelestialBodyField" disable="true">
+                <TextField fx:id="searchCelestialBodyField" disable="true" promptText="SEARCH CELESTIAL BODY">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>

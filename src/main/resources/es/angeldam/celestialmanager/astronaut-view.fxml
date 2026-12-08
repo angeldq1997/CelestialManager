@@ -37,7 +37,7 @@
                         <Insets right="12.0" />
                     </HBox.margin>
                 </Button>
-                <TextField fx:id="searchAstronautField" disable="true">
+                <TextField fx:id="searchAstronautField" disable="true" promptText="SEARCH ASTRONAUT">
                     <HBox.margin>
                         <Insets right="10.0" />
                     </HBox.margin>

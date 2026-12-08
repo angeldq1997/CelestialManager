@@ -37,22 +37,22 @@
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <TextField fx:id="searchAssignmentField" disable="true">
+                <TextField fx:id="searchAssignmentField" disable="true" promptText="SEARCH ASSIGNMENT">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
                 </TextField>
-                <Button fx:id="updateAssignmentButton" mnemonicParsing="false" onAction="#updateAssignment" text="Update Astronaut">
+                <Button fx:id="updateAssignmentButton" mnemonicParsing="false" onAction="#updateAssignment" text="Update Assignment">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="removeAssignmentButton" mnemonicParsing="false" onAction="#removeAssignment" text="Remove Astronaut">
+                <Button fx:id="removeAssignmentButton" mnemonicParsing="false" onAction="#removeAssignment" text="Remove Assignment">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="saveAssignmentButton" mnemonicParsing="false" onAction="#saveAssignment" text="Save Astronaut">
+                <Button fx:id="saveAssignmentButton" mnemonicParsing="false" onAction="#saveAssignment" text="Save Assignment">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>

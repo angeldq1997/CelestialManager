@@ -36,7 +36,7 @@
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <TextField fx:id="searchProjectField" disable="true">
+                <TextField fx:id="searchProjectField" disable="true" promptText="SEARCH PROJECT">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
