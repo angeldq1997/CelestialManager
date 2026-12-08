@@ -16,13 +16,15 @@ public class AssignmentDAO {
             "(idAstronaut, idRocket, plannedDate, leaderId) = ? , ?, ?, ?";
 
     private static final String SQL_UPDATE = "UPDATE assign SET name = ?," +
-            "nationality = ?, onActive = ?, training_complete = ? WHERE idAstronaut = ?";
+            "nationality = ?, onActive = ?, training_complete = ? WHERE idAssignment = ?";
 
-    private static final String SQL_DELETE = "DELETE FROM assign WHERE idAstronaut = '?'";
+    private static final String SQL_DELETE = "DELETE FROM assign WHERE idAssignment = '?'";
 
     private static final String SQL_GET_ALL_ROCKET = "SELECT * FROM assign WHERE idRocket = ?";
 
     private static final String SQL_GET_ALL_ASTRONAUT = "SELECT * FROM assign WHERE idAstronaut = ?";
+
+    private static final String SQL_GET_ALL_WITH_LEADER = "SELECT * FROM assign WHERE leaderID = ?";
 
     public Assignment getByID(int idAssignment) throws SQLException {
         Assignment assignment = null;
@@ -123,6 +125,18 @@ public class AssignmentDAO {
     }
 
     public List<Assignment> getAllRocket(int idRocket) throws SQLException {
+        return getSpecifiedSQLWithInt(SQL_GET_ALL_ROCKET, idRocket);
+    }
+
+    public List<Assignment> getAllAstronaut(int idAstronaut) throws SQLException {
+        return getSpecifiedSQLWithInt(SQL_GET_ALL_ASTRONAUT, idAstronaut);
+    }
+
+    public List<Assignment> getAllByLeader(int leaderID) throws SQLException {
+        return getSpecifiedSQLWithInt(SQL_GET_ALL_WITH_LEADER, leaderID);
+    }
+
+    public List<Assignment> getSpecifiedSQLWithInt(String SQL_QUERY , int id) throws SQLException {
         List<Assignment> assignments = new ArrayList<>();
         AstronautDAO astronautDAO = new AstronautDAO();
         RocketDAO rocketDAO = new RocketDAO();
@@ -130,8 +144,8 @@ public class AssignmentDAO {
         if (conn == null) {
             return assignments;
         }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_ALL_ROCKET)) {
-            ps.setInt(1, idRocket);
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
+            ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Assignment assignment = new Assignment(
@@ -147,7 +161,7 @@ public class AssignmentDAO {
         return assignments;
     }
 
-    public List<Assignment> getAllAstronaut(int idAstronaut) throws SQLException {
+    public List<Assignment> getSpecifiedSQLWithDate(String SQL_QUERY , Date date) throws SQLException {
         List<Assignment> assignments = new ArrayList<>();
         AstronautDAO astronautDAO = new AstronautDAO();
         RocketDAO rocketDAO = new RocketDAO();
@@ -155,8 +169,8 @@ public class AssignmentDAO {
         if (conn == null) {
             return assignments;
         }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_ALL_ASTRONAUT)) {
-            ps.setInt(1, idAstronaut);
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
+            ps.setDate(1, date);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Assignment assignment = new Assignment(

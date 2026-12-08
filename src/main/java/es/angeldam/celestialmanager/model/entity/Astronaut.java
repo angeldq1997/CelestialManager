@@ -63,13 +63,7 @@ public class Astronaut {
 
     @Override
     public String toString() {
-        return "Astronaut{" +
-                "idAstronaut=" + idAstronaut +
-                ", name='" + name + '\'' +
-                ", nationality=" + nationality +
-                ", onActive=" + onActive +
-                ", training_complete=" + training_complete +
-                '}';
+        return this.getName() + " ("+ this.getNationality().toString()+ ")";
     }
 
     @Override

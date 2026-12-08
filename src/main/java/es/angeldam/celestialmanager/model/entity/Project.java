@@ -63,11 +63,9 @@ public class Project {
 
     @Override
     public String toString() {
-        return "Project{" +
-                "idProject=" + idProject +
-                ", objective='" + objective + '\'' +
-                ", office=" + office +
-                ", celestialBody=" + celestialBody +
-                '}';
+        return this.getIdProject() + ": " +
+                "\n\tObjective: " + objective +
+                "\n\tOffice: " + office +
+                "\n\tCelestialBody: " + celestialBody;
     }
 }

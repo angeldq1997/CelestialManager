@@ -162,7 +162,7 @@ public class SecondaryControllerTakeOff {
 
     public void searchTakeOffs(ActionEvent actionEvent) {
         try {
-            List<TakeOff> takeOffList = takeOffDAO.getTakeOffDate(Date.valueOf(searchTakeOffField.getText()));
+            List<TakeOff> takeOffList = takeOffDAO.getWithTakeOffDate(Date.valueOf(searchTakeOffField.getText()));
             if (! takeOffList.isEmpty()){
                 ObservableList<TakeOff> takeOffObservableList = FXCollections.observableArrayList(takeOffList);
                 takeOffTable.setItems(takeOffObservableList);

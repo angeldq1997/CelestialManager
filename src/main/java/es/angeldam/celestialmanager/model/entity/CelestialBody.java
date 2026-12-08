@@ -65,13 +65,7 @@ public class CelestialBody {
 
     @Override
     public String toString() {
-        return "CelestialBody{" +
-                "celestialBodyName='" + celestialBodyName + '\'' +
-                ", mass=" + mass +
-                ", radius=" + radius +
-                ", category=" + category +
-                ", orbit=" + orbit +
-                '}';
+        return this.getCelestialBodyName();
     }
 
     @Override

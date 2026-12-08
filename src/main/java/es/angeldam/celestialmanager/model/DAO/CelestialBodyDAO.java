@@ -121,13 +121,17 @@ public class CelestialBodyDAO {
     }
 
     public List<CelestialBody> getWithPartialName(String name) throws SQLException {
+        return getSpecifiedSQL(SQL_GET_LIKE, name);
+    }
+
+    public List<CelestialBody> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {
         List<CelestialBody> celestialBodies = new ArrayList<>();
         Connection conn = ConnectionBD.getConnection();
         if (conn == null){
             return celestialBodies;
         }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_LIKE)) {
-            ps.setString(1, name);
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
+            ps.setString(1, text);
             ResultSet rs = ps.executeQuery();
             while ( rs.next() ){
                 CelestialBody celestialBody = new CelestialBody(

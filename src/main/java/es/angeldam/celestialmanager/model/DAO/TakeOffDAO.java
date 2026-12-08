@@ -21,7 +21,9 @@ public class TakeOffDAO {
 
     private static final String SQL_DELETE = "DELETE FROM takeOff WHERE idTakeOff = '?'";
 
-    private static final String SQL_GET_TAKE_OFF_DATE = "SELECT * FROM takeOff WHERE takeOffDate = ?";
+    private static final String SQL_TAKE_OFF_DATE = "SELECT * FROM takeOff WHERE takeOffDate = ?";
+
+    private static final String SQL_RETURN_DATE = "SELECT * FROM takeOff WHERE returnDate = ?";
 
     public TakeOff getByID(int idTakeOff) throws SQLException {
         TakeOff project = null;
@@ -121,7 +123,15 @@ public class TakeOffDAO {
         return removed;
     }
 
-    public List<TakeOff> getTakeOffDate(Date date) throws SQLException {
+    public List<TakeOff> getWithReturnDate(Date date) throws SQLException {
+        return getSpecifiedSQLWithDate(SQL_RETURN_DATE, date);
+    }
+
+    public List<TakeOff> getWithTakeOffDate(Date date) throws SQLException {
+        return getSpecifiedSQLWithDate(SQL_TAKE_OFF_DATE, date);
+    }
+
+    public List<TakeOff> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {
         List<TakeOff> projects = new ArrayList<>();
         ProjectDAO projectDAO = new ProjectDAO();
         RocketDAO rocketDAO = new RocketDAO();
@@ -129,7 +139,32 @@ public class TakeOffDAO {
         if (conn == null) {
             return projects;
         }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_TAKE_OFF_DATE)) {
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
+            ps.setString(1, text);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                TakeOff project = new TakeOff(
+                        rs.getInt("idTakeOff"),
+                        projectDAO.getByID( rs.getInt("idProject") ),
+                        rocketDAO.getByID( rs.getInt("idRocket") ),
+                        rs.getDate("takeOffDate"),
+                        rs.getDate("returnDate")
+                );
+                projects.add(project);
+            }
+        }
+        return projects;
+    }
+
+    public List<TakeOff> getSpecifiedSQLWithDate(String SQL_QUERY, Date date) throws SQLException {
+        List<TakeOff> projects = new ArrayList<>();
+        ProjectDAO projectDAO = new ProjectDAO();
+        RocketDAO rocketDAO = new RocketDAO();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return projects;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
             ps.setDate(1, date);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {

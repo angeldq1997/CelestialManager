@@ -23,6 +23,10 @@ public class AstronautDAO {
 
     private static final String SQL_GET_LIKE = "SELECT * FROM Astronaut WHERE name LIKE = '%?%'";
 
+    private static final String SQL_GET_TRAINING_COMPLETE_STATE = "SELECT * FROM Astronaut WHERE training_complete = ?";
+
+    private static final String SQL_GET_ON_ACTIVE_STATE = "SELECT * FROM Astronaut WHERE onActive = ?";
+
     public Astronaut getByID(int idAstronaut) throws SQLException {
         Astronaut astronaut = null;
         Connection conn = ConnectionBD.getConnection();
@@ -117,14 +121,49 @@ public class AstronautDAO {
         return removed;
     }
 
-    public List<Astronaut> getWithPartialName(String text) throws SQLException {
+    public List<Astronaut> getWithPartialName(String name) throws SQLException {
+        return getSpecifiedSQL(SQL_GET_LIKE, name);
+    }
+
+    public List<Astronaut> getOnActive(boolean state) throws SQLException {
+        return getSpecifiedSQLWithBoolean(SQL_GET_ON_ACTIVE_STATE, state);
+    }
+
+    public List<Astronaut> getTrainingComplete(boolean state) throws SQLException {
+        return getSpecifiedSQLWithBoolean(SQL_GET_TRAINING_COMPLETE_STATE, state);
+    }
+
+    public List<Astronaut> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {
         List<Astronaut> astronauts = new ArrayList<>();
         Connection conn = ConnectionBD.getConnection();
         if (conn == null) {
             return astronauts;
         }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_LIKE)) {
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
             ps.setString(1, text);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Astronaut astronaut = new Astronaut(
+                        rs.getInt("idAstronaut"),
+                        rs.getString("name"),
+                        Nationality.valueOf(rs.getString("nationality")),
+                        rs.getBoolean("onActive"),
+                        rs.getBoolean("training_complete")
+                );
+                astronauts.add(astronaut);
+            }
+        }
+        return astronauts;
+    }
+
+    public List<Astronaut> getSpecifiedSQLWithBoolean(String SQL_QUERY, boolean state) throws SQLException {
+        List<Astronaut> astronauts = new ArrayList<>();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return astronauts;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
+            ps.setBoolean(1, state);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Astronaut astronaut = new Astronaut(

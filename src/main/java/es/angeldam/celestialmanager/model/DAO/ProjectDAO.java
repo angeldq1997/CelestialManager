@@ -23,6 +23,8 @@ public class ProjectDAO {
 
     private static final String SQL_GET_CONTAINS = "SELECT * FROM Project WHERE CONTAINS ( objective , '%?%')";
 
+    private static final String SQL_WHERE_CELESTIAL_BODY = "SELECT * FROM Project WHERE celestialBodyName LIKE = '%?%'";
+
     public Project getByID(int idProject) throws SQLException {
         Project project = null;
         CelestialBodyDAO celestialBodyDAO = new CelestialBodyDAO();
@@ -116,13 +118,21 @@ public class ProjectDAO {
     }
 
     public List<Project> getObjectiveContains(String text) throws SQLException {
+        return getSpecifiedSQL(SQL_GET_CONTAINS, text);
+    }
+
+    public List<Project> getProjectsCelestialBodyLike(String text) throws SQLException {
+        return getSpecifiedSQL(SQL_WHERE_CELESTIAL_BODY, text);
+    }
+
+    public List<Project> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {
         List<Project> projects = new ArrayList<>();
         CelestialBodyDAO celestialBodyDAO = new CelestialBodyDAO();
         Connection conn = ConnectionBD.getConnection();
         if (conn == null) {
             return projects;
         }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_CONTAINS)) {
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
             ps.setString(1, text);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {

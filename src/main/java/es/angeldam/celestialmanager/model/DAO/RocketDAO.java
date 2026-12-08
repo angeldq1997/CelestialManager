@@ -22,6 +22,12 @@ public class RocketDAO {
 
     private static final String SQL_GET_LIKE = "SELECT * FROM Rocket WHERE name = '%?%'";
 
+    private static final String SQL_GET_LESS_THAN_X_FUEL = "SELECT * FROM Rocket WHERE fuelTank < ?";
+
+    private static final String SQL_GET_MORE_THAN_X_FUEL = "SELECT * FROM Rocket WHERE fuelTank > ?";
+
+    private static final String SQL_GET_CONTAINS_MODULE = "SELECT * FROM Rocket WHERE CONTAINS (moduleList, ?)";
+
     public Rocket getByID(int idRocket) throws SQLException {
         Rocket rocket = null;
         Connection conn = ConnectionBD.getConnection();
@@ -113,12 +119,50 @@ public class RocketDAO {
     }
 
     public List<Rocket> getWithPartialName(String text) throws SQLException {
+        return getSpecifiedSQL(SQL_GET_LIKE, text);
+    }
+
+    public List<Rocket> getFuelTankLessThan(int fuel) throws SQLException {
+        return getSpecifiedSQLWithInt(SQL_GET_LESS_THAN_X_FUEL, fuel);
+    }
+
+    public List<Rocket> getFuelTankMoreThan(int fuel) throws SQLException {
+        return getSpecifiedSQLWithInt(SQL_GET_MORE_THAN_X_FUEL, fuel);
+    }
+
+    public List<Rocket> getContainsModule(String text) throws SQLException {
+        return getSpecifiedSQL(SQL_GET_CONTAINS_MODULE, text);
+    }
+
+    public List<Rocket> getSpecifiedSQLWithInt(String SQL_QUERY, int number) throws SQLException {
         List<Rocket> rockets = new ArrayList<>();
         Connection conn = ConnectionBD.getConnection();
         if (conn == null) {
             return rockets;
         }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_LIKE)) {
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
+            ps.setInt(1, number);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Rocket rocket = new Rocket(
+                        rs.getInt("idRocket"),
+                        rs.getString("name"),
+                        rs.getInt("fuelTank"),
+                        rs.getString("moduleList")
+                );
+                rockets.add(rocket);
+            }
+        }
+        return rockets;
+    }
+
+    public List<Rocket> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {
+        List<Rocket> rockets = new ArrayList<>();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null) {
+            return rockets;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
             ps.setString(1, text);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {

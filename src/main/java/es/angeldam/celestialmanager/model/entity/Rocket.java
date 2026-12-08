@@ -49,12 +49,7 @@ public class Rocket {
 
     @Override
     public String toString() {
-        return "Rocket{" +
-                "idRocket=" + idRocket +
-                ", name='" + name + '\'' +
-                ", fuelTank=" + fuelTank +
-                ", moduleList='" + moduleList + '\'' +
-                '}';
+        return this.name;
     }
 
     @Override
