@@ -41,6 +41,8 @@ public class SecondaryControllerAstronaut {
     @FXML public RadioButton nationalityRadio;
     @FXML public RadioButton onActiveRadio;
     @FXML public RadioButton trainingCompleteRadio;
+    @FXML public RadioButton allowedNotLeaderSpecifiedOrbitRadio;
+    @FXML public RadioButton noRocketsRadio;
     public ToggleGroup filter;
 
     AstronautDAO astronautDAO = new AstronautDAO();
@@ -176,16 +178,22 @@ public class SecondaryControllerAstronaut {
 
     private List<Astronaut> getListWithFilter() throws SQLException {
         List<Astronaut> astronautList = new ArrayList<>();
-        if (filter.getSelectedToggle() == null ) {
+        if (filter.getSelectedToggle() == null) {
             Utils.alert(Alert.AlertType.ERROR, "ERROR, RADIO NOT SELECTED", "You have to select a radio: ", "Please try again selecting one");
 
-        }else if (filter.getSelectedToggle() == nameRadio){
+        } else if (filter.getSelectedToggle() == nameRadio) {
             astronautList = astronautDAO.getWithPartialName(searchAstronautField.getText());
 
-        } else if (filter.getSelectedToggle() == nationalityRadio){
+        } else if (filter.getSelectedToggle() == nationalityRadio) {
             astronautList = astronautDAO.getWithNationality(String.valueOf(searchAstronautField.getText()));
 
-        } else if (filter.getSelectedToggle() == onActiveRadio){
+        } else if (filter.getSelectedToggle() == allowedNotLeaderSpecifiedOrbitRadio) {
+            astronautList = astronautDAO.getAllowedNotLeaderSpecifiedOrbit(searchAstronautField.getText());
+
+        } else if (filter.getSelectedToggle() == noRocketsRadio){
+            astronautList = astronautDAO.getWithoutRocketAssigned();
+
+        }else if (filter.getSelectedToggle() == onActiveRadio){
             if (searchAstronautField.getText().isEmpty()){
                 Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter if training is complete: ", "Please try again entering a response");
             } else {

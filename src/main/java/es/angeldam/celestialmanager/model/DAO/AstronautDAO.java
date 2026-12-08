@@ -32,8 +32,8 @@ public class AstronautDAO {
 
     private static final String SQL_ASTRONAUTS_WITH_NATIONALITY = "SELECT * FROM Astronaut WHERE nationality = ?";
 
-    private static final String SQL_HELIOCENTRIC_ORBIT_NOT_LEADER_ALLOWED_IN_SPACE = "SELECT a.* FROM Astronaut a " +
-            "LEFT JOIN assign ON assign.idAstronaut = a.idAstronaut " +
+    private static final String SQL_SPECIFIED_ORBIT_NOT_LEADER_ALLOWED_IN_SPACE = "SELECT a.* FROM Astronaut a " +
+            "INNER JOIN assign ON assign.idAstronaut = a.idAstronaut " +
             "INNER JOIN Rocket r ON assign.idRocket = r.idRocket " +
             "INNER JOIN TakeOff t ON t.idRocket = r.idRocket " +
             "INNER JOIN Project p ON p.idProject = t.idProject " +
@@ -134,6 +134,10 @@ public class AstronautDAO {
 
     public List<Astronaut> getWithoutRocketAssigned() throws SQLException {
         return getSpecifiedSQLQueryStatement(SQL_ASTRONAUTS_WITHOUT_ROCKET);
+    }
+
+    public List<Astronaut> getAllowedNotLeaderSpecifiedOrbit(String orbit) throws SQLException {
+        return getSpecifiedSQL(SQL_SPECIFIED_ORBIT_NOT_LEADER_ALLOWED_IN_SPACE, orbit);
     }
 
     private List<Astronaut> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {
