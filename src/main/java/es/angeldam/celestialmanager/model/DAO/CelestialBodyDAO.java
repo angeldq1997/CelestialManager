@@ -34,6 +34,14 @@ public class CelestialBodyDAO {
 
     private static final String SQL_CATEGORY = "SELECT * FROM CelestialBody WHERE category = ?";
 
+    private static final String SQL_BY_ASTRONAUT_NAME = "SELECT cb.* FROM CelestialBody cb " +
+            "INNER JOIN Project p ON p.celestialBodyName = cb.celestialBodyName " +
+            "INNER JOIN TakeOff t ON t.idProject = p.idProject " +
+            "INNER JOIN Rocket r ON r.idRocket = t.idRocket " +
+            "INNER JOIN assign ON assign.idRocket = r.idRocket " +
+            "INNER JOIN Astronaut a ON assign.idAstronaut = a.idAstronaut " +
+            "WHERE a.name LIKE ?";
+
     public CelestialBody getByID(String celestialBodyName) throws SQLException {
         CelestialBody celestialBody = null;
         Connection conn = ConnectionBD.getConnection();
@@ -135,27 +143,31 @@ public class CelestialBodyDAO {
     }
 
     public List<CelestialBody> getMassMoreThan(String mass) throws SQLException {
-        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+mass+"%");
+        return getSpecifiedSQL(SQL_MASS_MORE_THAN, mass);
     }
 
     public List<CelestialBody> getMassLessThan(String mass) throws SQLException {
-        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+mass+"%");
+        return getSpecifiedSQL(SQL_MASS_LESS_THAN, mass);
     }
 
     public List<CelestialBody> getRadiusMoreThan(String radius) throws SQLException {
-        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+radius+"%");
+        return getSpecifiedSQL(SQL_RADIUS_MORE_THAN, radius);
     }
 
     public List<CelestialBody> getRadiusLessThan(String radius) throws SQLException {
-        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+radius+"%");
+        return getSpecifiedSQL(SQL_RADIUS_LESS_THAN, radius);
     }
 
     public List<CelestialBody> getByOrbit(String orbit) throws SQLException {
-        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+orbit+"%");
+        return getSpecifiedSQL(SQL_ORBIT, orbit);
     }
 
     public List<CelestialBody> getByCategory(String category) throws SQLException {
-        return getSpecifiedSQL(SQL_NAME_LIKE, "%"+category+"%");
+        return getSpecifiedSQL(SQL_CATEGORY, category);
+    }
+
+    public List<CelestialBody> getByAstronautName(String name) throws SQLException {
+        return getSpecifiedSQL(SQL_CATEGORY, "%"+name+"%");
     }
 
     public List<CelestialBody> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {

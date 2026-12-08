@@ -27,7 +27,7 @@ public class AstronautDAO {
 
     private static final String SQL_GET_ON_ACTIVE_STATE = "SELECT * FROM Astronaut WHERE onActive = ?";
 
-    private static final String SQL_ASTRONAUTS_WITHOUT_ROCKET = "SELECT a.* FROM astronaut a" +
+    private static final String SQL_ASTRONAUTS_WITHOUT_ROCKET = "SELECT a.* FROM astronaut a " +
             "LEFT JOIN assign ON assign.idAstronaut = a.idAstronaut WHERE assign.idRocket IS NULL";
 
     private static final String SQL_ASTRONAUTS_WITH_NATIONALITY = "SELECT * FROM Astronaut WHERE nationality = ?";
