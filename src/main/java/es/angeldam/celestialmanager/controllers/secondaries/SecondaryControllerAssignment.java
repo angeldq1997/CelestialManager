@@ -20,25 +20,26 @@ import javafx.stage.Stage;
 
 import java.sql.Date;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class SecondaryControllerAssignment {
-    public TableView<Assignment> assignmentTable;
-    public TableColumn<Assignment, String> assignAstronautCol;
-    public TableColumn<Assignment, String> assignRocketCol;
-    public TableColumn<Assignment, Date> assignPlannedDateCol;
-    public TableColumn<Assignment, String> assignLeaderIdCol;
-    public Button searchButton;
-    public TextField searchAssignmentField;
-    public Button updateAssignmentButton;
-    public Button removeAssignmentButton;
-    public Button saveAssignmentButton;
-    public RadioButton astronautRadio;
-    public RadioButton rocketRadio;
-    public RadioButton plannedDateRadio;
-    public RadioButton leaderRadio;
-    public ToggleGroup filter;
+    @FXML public TableView<Assignment> assignmentTable;
+    @FXML public TableColumn<Assignment, String> assignAstronautCol;
+    @FXML public TableColumn<Assignment, String> assignRocketCol;
+    @FXML public TableColumn<Assignment, Date> assignPlannedDateCol;
+    @FXML public TableColumn<Assignment, String> assignLeaderIdCol;
+    @FXML public Button searchButton;
+    @FXML public TextField searchAssignmentField;
+    @FXML public Button updateAssignmentButton;
+    @FXML public Button removeAssignmentButton;
+    @FXML public Button saveAssignmentButton;
+    @FXML public RadioButton astronautRadio;
+    @FXML public RadioButton rocketRadio;
+    @FXML public RadioButton plannedDateRadio;
+    @FXML public RadioButton leaderRadio;
+    @FXML public ToggleGroup filter;
 
     AssignmentDAO assignmentDAO = new AssignmentDAO();
 
@@ -158,16 +159,41 @@ public class SecondaryControllerAssignment {
 
     public void searchAssignments(ActionEvent actionEvent) {
         try {
-            AstronautDAO astronautDAO = new AstronautDAO();
-            List<Assignment> assignmentList = assignmentDAO.getAllAstronaut(astronautDAO.getWithPartialName( searchAssignmentField.getText()).getFirst().getIdAstronaut());
+            List<Assignment> assignmentList = new ArrayList<>();
+            assignmentList = getListWithFilter(assignmentList);
+
             if (! assignmentList.isEmpty()){
                 ObservableList<Assignment> astronautObservableList = FXCollections.observableArrayList(assignmentList);
                 assignmentTable.setItems(astronautObservableList);
-            }else{
-                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Couldn't find astronaut specified with name: " + searchAssignmentField.getText(), "Please try again with another text");
+
+            } else {
+                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND DATA", "Couldn't find data specified with text: " + searchAssignmentField.getText(), "Please try again with another text");
             }
         } catch (Exception e) {
-            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND ASTRONAUT", "Astronaut with name: " + searchAssignmentField.getText() + " produced an exception", e.getMessage());
+            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND SEARCH", "You entered: " + searchAssignmentField.getText() + " it produced an exception", e.getMessage());
         }
+    }
+
+    private List<Assignment> getListWithFilter(List<Assignment> assignmentList) throws SQLException {
+        if (filter.getSelectedToggle() == null ) {
+            Utils.alert(Alert.AlertType.ERROR, "ERROR, RADIO NOT SELECTED", "You have to select a radio: ", "Please try again selecting one");
+
+        }else if (filter.getSelectedToggle() == astronautRadio){
+            assignmentList = assignmentDAO.getAllAstronaut(searchAssignmentField.getText());
+
+        } else if (filter.getSelectedToggle() == rocketRadio){
+            assignmentList = assignmentDAO.getAllRocket(searchAssignmentField.getText());
+
+        } else if (filter.getSelectedToggle() == leaderRadio){
+            assignmentList = assignmentDAO.getAllByLeader(searchAssignmentField.getText());
+
+        } else if (filter.getSelectedToggle() == plannedDateRadio){
+            if (searchAssignmentField.getText().isEmpty()){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter a search with format YYYY-MM-DD or DD/MM/YYYY: ", "Please try again entering a date");
+            } else {
+                assignmentList = assignmentDAO.getAllWithDate(Date.valueOf(searchAssignmentField.getText()));
+            }
+        }
+        return assignmentList;
     }
 }

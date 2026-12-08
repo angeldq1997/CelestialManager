@@ -5,7 +5,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="336.0" maxWidth="301.0" minHeight="300.0" minWidth="300.0" prefHeight="336.0" prefWidth="301.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="es.angeldam.celestialmanager.controllers.UserSessionController">
+<BorderPane maxHeight="336.0" maxWidth="301.0" minHeight="300.0" minWidth="300.0" prefHeight="336.0" prefWidth="301.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.angeldam.celestialmanager.controllers.UserSessionController">
     <center>
         <GridPane alignment="TOP_CENTER" BorderPane.alignment="CENTER">
             <columnConstraints>
@@ -20,14 +20,14 @@
                 <RowConstraints vgrow="NEVER" />
             </rowConstraints>
             <children>
-                <TextField fx:id="userField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                 <Label alignment="CENTER" contentDisplay="CENTER" text="User:" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
                 <Label text="Password:" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-                <Button fx:id="logInButton" disable="true" mnemonicParsing="false" onAction="#logIn" text="Log in" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-                <Button fx:id="clearButton" alignment="CENTER" mnemonicParsing="false" onAction="#clear" text="Clear" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
-                <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                <Button fx:id="signUpButton" disable="true" mnemonicParsing="false" onAction="#signUp" text="Sign up" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                 <Button fx:id="logOutButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#logOut" text="LOG OUT" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <TextField fx:id="userField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Button fx:id="logInButton" disable="true" mnemonicParsing="false" onAction="#logIn" text="Log in" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+                <Button fx:id="signUpButton" disable="true" mnemonicParsing="false" onAction="#signUp" text="Sign up" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <Button fx:id="clearButton" alignment="CENTER" mnemonicParsing="false" onAction="#clear" text="Clear" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
             </children>
             <BorderPane.margin>
                 <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />

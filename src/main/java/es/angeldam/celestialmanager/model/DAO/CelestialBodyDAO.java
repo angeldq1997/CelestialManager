@@ -20,9 +20,9 @@ public class CelestialBodyDAO {
     private static final String SQL_UPDATE = "UPDATE CelestialBody SET celestialBodyName = ?," +
             "mass = ?, radius = ?, category = ?, orbit = ? WHERE celestialBodyName = ?";
 
-    private static final String SQL_DELETE = "DELETE FROM CelestialBody WHERE celestialBodyName = '?'";
+    private static final String SQL_DELETE = "DELETE FROM CelestialBody WHERE celestialBodyName = ?";
 
-    private static final String SQL_GET_LIKE = "SELECT * FROM CelestialBody WHERE celestialBodyName LIKE '%?%'" ;
+    private static final String SQL_GET_LIKE = "SELECT * FROM CelestialBody WHERE celestialBodyName LIKE ?" ;
 
     public CelestialBody getByID(String celestialBodyName) throws SQLException {
         CelestialBody celestialBody = null;
@@ -121,7 +121,30 @@ public class CelestialBodyDAO {
     }
 
     public List<CelestialBody> getWithPartialName(String name) throws SQLException {
-        return getSpecifiedSQL(SQL_GET_LIKE, name);
+        return getSpecifiedSQL(SQL_GET_LIKE, "%"+name+"%");
+    }
+
+    public List<CelestialBody> getSpecifiedSQLPercent(String SQL_QUERY, String text) throws SQLException {
+        List<CelestialBody> celestialBodies = new ArrayList<>();
+        Connection conn = ConnectionBD.getConnection();
+        if (conn == null){
+            return celestialBodies;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_QUERY)) {
+            ps.setString(1, "%"+ text +"%");
+            ResultSet rs = ps.executeQuery();
+            while ( rs.next() ){
+                CelestialBody celestialBody = new CelestialBody(
+                        rs.getString("celestialBodyName"),
+                        rs.getDouble("mass"),
+                        rs.getDouble("radius"),
+                        Category.valueOf(rs.getString("category")),
+                        Orbit.valueOf(rs.getString("orbit"))
+                );
+                celestialBodies.add(celestialBody);
+            }
+        }
+        return celestialBodies;
     }
 
     public List<CelestialBody> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {

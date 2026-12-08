@@ -18,9 +18,9 @@ public class RocketDAO {
     private static final String SQL_UPDATE = "UPDATE Rocket SET name = ?," +
             "fuelTank = ?, moduleList = ? WHERE idRocket = ?";
 
-    private static final String SQL_DELETE = "DELETE FROM Rocket WHERE idRocket = '?'";
+    private static final String SQL_DELETE = "DELETE FROM Rocket WHERE idRocket = ?";
 
-    private static final String SQL_GET_LIKE = "SELECT * FROM Rocket WHERE name = '%?%'";
+    private static final String SQL_GET_LIKE = "SELECT * FROM Rocket WHERE name LIKE ?";
 
     private static final String SQL_GET_LESS_THAN_X_FUEL = "SELECT * FROM Rocket WHERE fuelTank < ?";
 
@@ -119,7 +119,7 @@ public class RocketDAO {
     }
 
     public List<Rocket> getWithPartialName(String text) throws SQLException {
-        return getSpecifiedSQL(SQL_GET_LIKE, text);
+        return getSpecifiedSQL(SQL_GET_LIKE, "%"+text+"%");
     }
 
     public List<Rocket> getFuelTankLessThan(int fuel) throws SQLException {

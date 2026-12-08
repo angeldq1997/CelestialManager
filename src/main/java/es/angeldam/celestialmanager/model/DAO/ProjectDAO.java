@@ -19,11 +19,11 @@ public class ProjectDAO {
     private static final String SQL_UPDATE = "UPDATE Project SET objective = ?," +
             "office = ?, celestialBodyName = ? WHERE idProject = ?";
 
-    private static final String SQL_DELETE = "DELETE FROM Project WHERE idProject = '?'";
+    private static final String SQL_DELETE = "DELETE FROM Project WHERE idProject = ?";
 
-    private static final String SQL_GET_CONTAINS = "SELECT * FROM Project WHERE CONTAINS ( objective , '%?%')";
+    private static final String SQL_GET_CONTAINS = "SELECT * FROM Project WHERE CONTAINS ( objective , ?)";
 
-    private static final String SQL_WHERE_CELESTIAL_BODY = "SELECT * FROM Project WHERE celestialBodyName LIKE = '%?%'";
+    private static final String SQL_WHERE_CELESTIAL_BODY = "SELECT * FROM Project WHERE celestialBodyName LIKE ?";
 
     public Project getByID(int idProject) throws SQLException {
         Project project = null;
@@ -122,7 +122,7 @@ public class ProjectDAO {
     }
 
     public List<Project> getProjectsCelestialBodyLike(String text) throws SQLException {
-        return getSpecifiedSQL(SQL_WHERE_CELESTIAL_BODY, text);
+        return getSpecifiedSQL(SQL_WHERE_CELESTIAL_BODY, "%"+text+"%");
     }
 
     public List<Project> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {

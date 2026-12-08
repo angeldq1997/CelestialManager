@@ -19,9 +19,9 @@ public class AstronautDAO {
     private static final String SQL_UPDATE = "UPDATE Astronaut SET name = ?," +
             "nationality = ?, onActive = ?, training_complete = ? WHERE idAstronaut = ?";
 
-    private static final String SQL_DELETE = "DELETE FROM Astronaut WHERE idAstronaut = '?'";
+    private static final String SQL_DELETE = "DELETE FROM Astronaut WHERE idAstronaut = ?";
 
-    private static final String SQL_GET_LIKE = "SELECT * FROM Astronaut WHERE name LIKE = '%?%'";
+    private static final String SQL_GET_LIKE = "SELECT * FROM Astronaut WHERE name LIKE ?";
 
     private static final String SQL_GET_TRAINING_COMPLETE_STATE = "SELECT * FROM Astronaut WHERE training_complete = ?";
 
@@ -122,7 +122,7 @@ public class AstronautDAO {
     }
 
     public List<Astronaut> getWithPartialName(String name) throws SQLException {
-        return getSpecifiedSQL(SQL_GET_LIKE, name);
+        return getSpecifiedSQL(SQL_GET_LIKE, "%"+name+"%");
     }
 
     public List<Astronaut> getOnActive(boolean state) throws SQLException {

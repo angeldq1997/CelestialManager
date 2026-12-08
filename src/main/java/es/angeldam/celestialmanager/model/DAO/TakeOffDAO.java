@@ -19,7 +19,7 @@ public class TakeOffDAO {
     private static final String SQL_UPDATE = "UPDATE takeOff SET idProject = ?," +
             "idRocket = ?, takeOffDate = ?, returnDate = ? WHERE idTakeOff = ?";
 
-    private static final String SQL_DELETE = "DELETE FROM takeOff WHERE idTakeOff = '?'";
+    private static final String SQL_DELETE = "DELETE FROM takeOff WHERE idTakeOff = ?";
 
     private static final String SQL_TAKE_OFF_DATE = "SELECT * FROM takeOff WHERE takeOffDate = ?";
 
