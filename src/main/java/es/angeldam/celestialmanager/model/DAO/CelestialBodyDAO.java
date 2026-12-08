@@ -167,7 +167,7 @@ public class CelestialBodyDAO {
     }
 
     public List<CelestialBody> getByAstronautName(String name) throws SQLException {
-        return getSpecifiedSQL(SQL_CATEGORY, "%"+name+"%");
+        return getSpecifiedSQL(SQL_BY_ASTRONAUT_NAME, "%"+name+"%");
     }
 
     public List<CelestialBody> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {

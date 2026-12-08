@@ -26,7 +26,7 @@ public class RocketDAO {
 
     private static final String SQL_GET_MORE_THAN_X_FUEL = "SELECT * FROM Rocket WHERE fuelTank > ?";
 
-    private static final String SQL_GET_CONTAINS_MODULE = "SELECT * FROM Rocket WHERE CONTAINS (moduleList, ?)";
+    private static final String SQL_GET_CONTAINS_MODULE = "SELECT * FROM Rocket WHERE moduleList LIKE ?";
 
     public Rocket getByID(int idRocket) throws SQLException {
         Rocket rocket = null;
@@ -131,7 +131,7 @@ public class RocketDAO {
     }
 
     public List<Rocket> getContainsModule(String text) throws SQLException {
-        return getSpecifiedSQL(SQL_GET_CONTAINS_MODULE, text);
+        return getSpecifiedSQL(SQL_GET_CONTAINS_MODULE, "%"+text+"%");
     }
 
     public List<Rocket> getSpecifiedSQLWithInt(String SQL_QUERY, int number) throws SQLException {
