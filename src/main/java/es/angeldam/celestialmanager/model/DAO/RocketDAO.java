@@ -12,8 +12,8 @@ public class RocketDAO {
 
     private static final String SQL_GET_BY_ID = "SELECT * FROM Rocket WHERE idRocket = ?";
 
-    private static final String SQL_SAVE = "INSERT INTO Rocket VALUES " +
-            "(name, fuelTank, moduleList) = ? , ?, ?";
+    private static final String SQL_SAVE = "INSERT INTO Rocket  " +
+            "(name, fuelTank, moduleList) VALUES (? , ?, ?)";
 
     private static final String SQL_UPDATE = "UPDATE Rocket SET name = ?," +
             "fuelTank = ?, moduleList = ? WHERE idRocket = ?";

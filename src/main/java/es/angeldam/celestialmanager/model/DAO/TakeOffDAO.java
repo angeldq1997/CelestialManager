@@ -14,7 +14,7 @@ public class TakeOffDAO {
     private static final String SQL_GET_BY_ID = "SELECT * FROM takeOff WHERE idTakeOff = ?";
 
     private static final String SQL_SAVE = "INSERT INTO takeOff " +
-            "(idProject, idRocket, takeOffDate, returnDate) VALUES ? , ?, ?, ?";
+            "(idProject, idRocket, takeOffDate, returnDate) VALUES (? , ?, ?, ?)";
 
     private static final String SQL_UPDATE = "UPDATE takeOff SET idProject = ?," +
             "idRocket = ?, takeOffDate = ?, returnDate = ? WHERE idTakeOff = ?";

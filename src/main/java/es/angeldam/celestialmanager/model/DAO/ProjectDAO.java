@@ -13,8 +13,8 @@ public class ProjectDAO {
 
     private static final String SQL_GET_BY_ID = "SELECT * FROM Project WHERE idProject = ?";
 
-    private static final String SQL_SAVE = "INSERT INTO Project VALUES " +
-            "(objective, office, celestialBodyName) = ? , ?, ?";
+    private static final String SQL_SAVE = "INSERT INTO Project " +
+            "(objective, office, celestialBodyName) VALUES (? , ?, ?)";
 
     private static final String SQL_UPDATE = "UPDATE Project SET objective = ?," +
             "office = ?, celestialBodyName = ? WHERE idProject = ?";

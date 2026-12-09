@@ -15,7 +15,7 @@ public class CelestialBodyDAO {
     private static final String SQL_GET_BY_ID = "SELECT * FROM CelestialBody WHERE celestialBodyName = ?" ;
 
     private static final String SQL_SAVE = "INSERT INTO CelestialBody " +
-            "(celestialBodyName, mass, radius, category, orbit) VALUES ?, ? , ?, ?, ?" ;
+            "(celestialBodyName, mass, radius, category, orbit) VALUES (?, ? , ?, ?, ?)" ;
 
     private static final String SQL_UPDATE = "UPDATE CelestialBody SET celestialBodyName = ?," +
             "mass = ?, radius = ?, category = ?, orbit = ? WHERE celestialBodyName = ?";
