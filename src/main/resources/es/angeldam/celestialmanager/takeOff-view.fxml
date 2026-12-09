@@ -70,21 +70,11 @@
                         <Insets />
                     </HBox.margin>
                 </RadioButton>
-                <RadioButton fx:id="rocketRadio" mnemonicParsing="false" text="Rocket" toggleGroup="$filter">
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
-                </RadioButton>
-                <RadioButton fx:id="takeOffRadio" mnemonicParsing="false" text="Take-off date" toggleGroup="$filter">
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
-                </RadioButton>
-                <RadioButton fx:id="returnRadio" mnemonicParsing="false" text="Return date" toggleGroup="$filter">
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
-                </RadioButton>
+                <RadioButton fx:id="rocketRadio" mnemonicParsing="false" text="Rocket" toggleGroup="$filter"/>
+
+                <RadioButton fx:id="takeOffRadio" mnemonicParsing="false" text="Take-off date" toggleGroup="$filter"/>
+
+                <RadioButton fx:id="returnRadio" mnemonicParsing="false" text="Return date" toggleGroup="$filter"/>
             </HBox>
         </VBox>
     </top>

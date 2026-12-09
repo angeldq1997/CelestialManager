@@ -60,27 +60,17 @@
                     <toggleGroup>
                         <ToggleGroup fx:id="filter" />
                     </toggleGroup>
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
                 </RadioButton>
-                <RadioButton fx:id="nationalityRadio" mnemonicParsing="false" text="Nationality" toggleGroup="$filter">
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
-                </RadioButton>
-                <RadioButton fx:id="onActiveRadio" mnemonicParsing="false" text="On active" toggleGroup="$filter">
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
-                </RadioButton>
-                <RadioButton fx:id="trainingCompleteRadio" mnemonicParsing="false" text="Training Complete" toggleGroup="$filter">
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
-                </RadioButton>
-            <RadioButton fx:id="noRocketsRadio" mnemonicParsing="false" text="Not assigned to rocket (text not necessary)" />
-            <RadioButton fx:id="allowedNotLeaderSpecifiedOrbitRadio" mnemonicParsing="false" text="Allowed, not leader, SPECIFIED ORBIT" />
+
+                <RadioButton fx:id="nationalityRadio" mnemonicParsing="false" text="Nationality" toggleGroup="$filter"/>
+
+                <RadioButton fx:id="onActiveRadio" mnemonicParsing="false" text="On active" toggleGroup="$filter"/>
+
+                <RadioButton fx:id="trainingCompleteRadio" mnemonicParsing="false" text="Training Complete" toggleGroup="$filter"/>
+
+                <RadioButton fx:id="noRocketsRadio" mnemonicParsing="false" text="Not assigned to rocket (text not necessary)" toggleGroup="$filter"/>
+
+                <RadioButton fx:id="allowedNotLeaderSpecifiedOrbitRadio" mnemonicParsing="false" text="Allowed, not leader, SPECIFIED ORBIT" toggleGroup="$filter"/>
             </HBox>
         </VBox>
     </top>

@@ -149,8 +149,6 @@ public class SecondaryControllerAstronaut {
         Optional<ButtonType> answer = Utils.alert(Alert.AlertType.CONFIRMATION, "Confirm Delete", "Confirm Delete on astronaut", "Are you sure you want to remove: " + astronaut.getName() + "?");
         if (answer.isPresent() && answer.get() == ButtonType.OK) {
             try {
-                int idAstronaut = astronautTable.getSelectionModel().getSelectedItem().getIdAstronaut();
-
                 if ( astronautDAO.remove(astronaut) ){
                     astronautTable.getItems().remove(astronaut);
                     astronautTable.getSelectionModel().clearSelection();

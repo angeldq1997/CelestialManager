@@ -12,8 +12,8 @@ public class AssignmentDAO {
 
     private static final String SQL_GET_BY_ID = "SELECT * FROM assign WHERE idAssignment = ?";
 
-    private static final String SQL_SAVE = "INSERT INTO assign VALUES " +
-            "(idAstronaut, idRocket, plannedDate, leaderId) = ? , ?, ?, ?";
+    private static final String SQL_SAVE = "INSERT INTO assign " +
+            "(idAstronaut, idRocket, plannedDate, leaderId) VALUES ? , ?, ?, ?";
 
     private static final String SQL_UPDATE = "UPDATE assign SET name = ?," +
             "nationality = ?, onActive = ?, training_complete = ? WHERE idAssignment = ?";
