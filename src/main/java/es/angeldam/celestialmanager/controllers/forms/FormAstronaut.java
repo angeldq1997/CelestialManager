@@ -57,9 +57,7 @@ public class FormAstronaut {
      */
     public boolean validData(){
         return !(txtName.getText().isBlank() ||
-                cmbNationality.getValue() == null ||
-                cmbOnActive.getValue() == null ||
-                cmbTrainingComplete.getValue() == null);
+                cmbNationality.getValue() == null );
     }
 
     /**
@@ -74,6 +72,21 @@ public class FormAstronaut {
      */
     private void addListeners(){
         txtName.textProperty().addListener((observable, oldValue, newValue) -> updateSaveButton());
+        cmbTrainingComplete.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
+        cmbOnActive.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
+        cmbNationality.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
     }
 
     /**
@@ -83,11 +96,7 @@ public class FormAstronaut {
     @FXML
     public void saveAstronaut() {
         try{
-            String name = txtName.getText();
-            Nationality nationality = cmbNationality.getValue();
-            boolean onActive = cmbOnActive.getValue();
-            boolean training_complete = cmbTrainingComplete.getValue();
-            Astronaut astronaut = new Astronaut(0, name, nationality, onActive, training_complete);
+            Astronaut astronaut = getAstronaut();
             if (this.astronautToUpdate == null){
                 if (astronautDAO.save(astronaut)){
                     Utils.alert(Alert.AlertType.INFORMATION, "ASTRONAUT ADDED SUCCESSFULLY", "Astronaut added to the database", "The astronaut " + astronaut.getName() + " was added without errors to the database");
@@ -108,6 +117,21 @@ public class FormAstronaut {
             Utils.alert(Alert.AlertType.ERROR,"ERROR", "There was an error while storing astronaut on database", "Details: " + e.getMessage());
             System.out.println(Arrays.toString(e.getStackTrace()));
         }
+    }
+
+    private Astronaut getAstronaut() {
+        String name = txtName.getText();
+        Nationality nationality = cmbNationality.getValue();
+        boolean onActive = false;
+        boolean training_complete = false;
+        if ( cmbOnActive.getValue() != null){
+            onActive = cmbOnActive.getValue();
+        }
+        if ( cmbTrainingComplete.getValue() != null){
+            training_complete = cmbTrainingComplete.getValue();
+        }
+        Astronaut astronaut = new Astronaut(0, name, nationality, onActive, training_complete);
+        return astronaut;
     }
 
     /**

@@ -64,11 +64,11 @@
                         <ToggleGroup fx:id="filter" />
                     </toggleGroup>
                 </RadioButton>
-                <RadioButton fx:id="rocketRadio" mnemonicParsing="false" text="Rocket name" toggleGroup="$filter"/>
+                <RadioButton fx:id="rocketRadio" mnemonicParsing="false" text="Rocket name" toggleGroup="$filter" />
 
-                <RadioButton fx:id="plannedDateRadio" mnemonicParsing="false" text="Planned date" toggleGroup="$filter"/>
+                <RadioButton fx:id="plannedDateRadio" mnemonicParsing="false" text="Planned date" toggleGroup="$filter" />
 
-                <RadioButton fx:id="leaderRadio" mnemonicParsing="false" text="Leader" toggleGroup="$filter"/>
+                <RadioButton fx:id="leaderRadio" mnemonicParsing="false" text="Without leader (Text not necessary)" toggleGroup="$filter" />
             </HBox>
         </VBox>
     </top>

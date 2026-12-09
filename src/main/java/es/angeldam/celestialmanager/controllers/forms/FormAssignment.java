@@ -74,8 +74,7 @@ public class FormAssignment {
     public boolean validData(){
         return !(cmbAstronaut.getValue() == null ||
                 cmbRocket.getValue() == null ||
-                dpPlannedDate.getValue() == null ||
-                cmbLeader.getValue() == null);
+                dpPlannedDate.getValue() == null);
     }
 
     /**
@@ -89,7 +88,21 @@ public class FormAssignment {
      * Method that adds listener to multiples fields
      */
     private void addListeners(){
-
+        cmbAstronaut.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
+        cmbRocket.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
+        dpPlannedDate.setOnAction(action ->{
+            if ( dpPlannedDate.getValue() != null ){
+                updateSaveButton();
+            }
+        });
     }
 
     /**

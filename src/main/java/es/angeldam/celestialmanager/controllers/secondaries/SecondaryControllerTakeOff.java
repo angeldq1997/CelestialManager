@@ -23,6 +23,7 @@ import javafx.stage.Stage;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Optional;
 
@@ -171,7 +172,11 @@ public class SecondaryControllerTakeOff {
                 ObservableList<TakeOff> takeOffObservableList = FXCollections.observableArrayList(takeOffList);
                 takeOffTable.setItems(takeOffObservableList);
             }
-        } catch (Exception e) {
+        }catch ( InputMismatchException e ) {
+            if ( e.getMessage().equals("Not valid date")) {
+                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter a search with format YYYY-MM-DD: ", "Please try again entering a date");
+            }
+        }catch ( SQLException e ) {
             Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND TAKE-OFF", "Take-off with name: " + searchTakeOffField.getText() + " produced an exception", e.getMessage());
         }
     }
@@ -188,15 +193,15 @@ public class SecondaryControllerTakeOff {
             takeOffList = takeOffDAO.getProjectObjectiveLike(searchTakeOffField.getText());
 
         } else if (filter.getSelectedToggle() == takeOffRadio){
-            if (searchTakeOffField.getText().isEmpty()){
-                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter a search with format YYYY-MM-DD or DD/MM/YYYY: ", "Please try again entering a date");
+            if (searchTakeOffField.getText().isEmpty() || ! searchTakeOffField.getText().matches("^\\d{4}\\-(0[1-9]|1[012])\\-(0[1-9]|[12][0-9]|3[01])$")){
+                throw new InputMismatchException("Not valid date");
             } else {
                 takeOffList = takeOffDAO.getWithTakeOffDate(Date.valueOf(searchTakeOffField.getText()));
             }
 
-        } else if (filter.getSelectedToggle() == returnRadio){
+        } else if (filter.getSelectedToggle() == returnRadio || ! searchTakeOffField.getText().matches("^\\d{4}\\-(0[1-9]|1[012])\\-(0[1-9]|[12][0-9]|3[01])$")){
             if (searchTakeOffField.getText().isEmpty()){
-                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter a search with format YYYY-MM-DD or DD/MM/YYYY: ", "Please try again entering a date");
+                throw new InputMismatchException("Not valid date");
             } else {
                 takeOffList = takeOffDAO.getWithReturnDate(Date.valueOf(searchTakeOffField.getText()));
             }

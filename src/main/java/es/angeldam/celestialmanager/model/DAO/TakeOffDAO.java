@@ -32,7 +32,7 @@ public class TakeOffDAO {
             "INNER JOIN Project p ON t.idProject = p.idProject WHERE p.objective LIKE  ?";
 
     private static final String SQL_PROJECT_OFFICE = "SELECT * FROM takeOff t " +
-            "INNER JOIN Project p ON t.idProject = p.idProject WHERE p.office =  ?";
+            "INNER JOIN Project p ON t.idProject = p.idProject WHERE p.office LIKE ?";
 
     public TakeOff getByID(int idTakeOff) throws SQLException {
         TakeOff project = null;
@@ -141,7 +141,7 @@ public class TakeOffDAO {
     }
 
     public List<TakeOff> getRocketLike(String name) throws SQLException {
-        return getSpecifiedSQL(SQL_ROCKET_LIKE, name);
+        return getSpecifiedSQL(SQL_ROCKET_LIKE, "%"+name+"%");
     }
 
     public List<TakeOff> getProjectObjectiveLike(String content) throws SQLException {
@@ -149,7 +149,7 @@ public class TakeOffDAO {
     }
 
     public List<TakeOff> getProjectOffice(String office) throws SQLException {
-        return getSpecifiedSQL(SQL_PROJECT_OFFICE, office);
+        return getSpecifiedSQL(SQL_PROJECT_OFFICE, "%"+office+"%");
     }
 
     public List<TakeOff> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {

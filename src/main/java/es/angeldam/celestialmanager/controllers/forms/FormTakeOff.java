@@ -68,10 +68,9 @@ public class FormTakeOff {
      * @return True when the data is valid (every field isn't empty) or False when they aren't filled up
      */
     public boolean validData(){
-        return !(cmbProject.getValue() == null ||
+        return !( cmbProject.getValue() == null ||
                 cmbRocket.getValue() == null ||
-                dpTakeOffDate.getValue() == null ||
-                dpReturnDate.getValue() == null);
+                dpTakeOffDate.getValue() == null );
     }
 
     /**
@@ -85,7 +84,21 @@ public class FormTakeOff {
      * Method that adds listener to multiples fields
      */
     private void addListeners(){
-
+        cmbRocket.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
+        cmbProject.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
+        dpTakeOffDate.setOnAction(action ->{
+            if ( dpTakeOffDate.getValue() != null ){
+                updateSaveButton();
+            }
+        });
     }
 
     /**

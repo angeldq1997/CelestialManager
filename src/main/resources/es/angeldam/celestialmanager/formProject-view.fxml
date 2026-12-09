@@ -5,8 +5,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10" styleClass="panel-box"
-      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="es.angeldam.celestialmanager.controllers.forms.FormProject">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10" styleClass="panel-box" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.angeldam.celestialmanager.controllers.forms.FormProject">
 
     <padding>
         <Insets bottom="15" left="15" right="15" top="15" />
@@ -55,7 +54,7 @@
                 <Insets right="40.0" />
             </HBox.margin>
         </Button>
-        <Button fx:id="btnSave" blendMode="DARKEN" contentDisplay="CENTER" defaultButton="true" onAction="#saveProject" text="Save">
+        <Button fx:id="btnSave" blendMode="DARKEN" contentDisplay="CENTER" defaultButton="true" disable="true" onAction="#saveProject" text="Save">
             <styleClass>
                 <String fx:value="btn" />
                 <String fx:value="btn-success" />

@@ -70,6 +70,8 @@ public class FormRocket {
      */
     private void addListeners(){
         txtName.textProperty().addListener((observable, oldValue, newValue) -> updateSaveButton());
+        txtFuelTank.textProperty().addListener((observable, oldValue, newValue) -> updateSaveButton());
+        txtModuleList.textProperty().addListener((observable, oldValue, newValue) -> updateSaveButton());
     }
 
     /**

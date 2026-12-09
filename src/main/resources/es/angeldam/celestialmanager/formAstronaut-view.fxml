@@ -56,7 +56,7 @@
                 <Insets right="40.0" />
             </HBox.margin>
         </Button>
-        <Button fx:id="btnSave" blendMode="DARKEN" contentDisplay="CENTER" defaultButton="true" onAction="#saveAstronaut" text="Save">
+        <Button fx:id="btnSave" blendMode="DARKEN" contentDisplay="CENTER" defaultButton="true" disable="true" onAction="#saveAstronaut" text="Save">
             <styleClass>
                 <String fx:value="btn" />
                 <String fx:value="btn-success" />

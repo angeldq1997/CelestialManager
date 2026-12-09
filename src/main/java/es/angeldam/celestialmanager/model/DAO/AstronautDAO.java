@@ -30,7 +30,7 @@ public class AstronautDAO {
     private static final String SQL_ASTRONAUTS_WITHOUT_ROCKET = "SELECT a.* FROM astronaut a " +
             "LEFT JOIN assign ON assign.idAstronaut = a.idAstronaut WHERE assign.idRocket IS NULL";
 
-    private static final String SQL_ASTRONAUTS_WITH_NATIONALITY = "SELECT * FROM Astronaut WHERE nationality = ?";
+    private static final String SQL_ASTRONAUTS_WITH_NATIONALITY = "SELECT * FROM Astronaut WHERE nationality LIKE ?";
 
     private static final String SQL_SPECIFIED_ORBIT_NOT_LEADER_ALLOWED_IN_SPACE = "SELECT DISTINCT a.* FROM Astronaut a " +
             "INNER JOIN assign ON assign.idAstronaut = a.idAstronaut " +
@@ -38,7 +38,7 @@ public class AstronautDAO {
             "INNER JOIN TakeOff t ON t.idRocket = r.idRocket " +
             "INNER JOIN Project p ON p.idProject = t.idProject " +
             "INNER JOIN CelestialBody cb ON p.celestialBodyName = cb.celestialBodyName " +
-            "WHERE assign.leaderID != a.idAstronaut AND a.training_complete = TRUE AND a.onActive = true AND cb.orbit = ?";
+            "WHERE assign.leaderID != a.idAstronaut AND a.training_complete = TRUE AND a.onActive = true AND cb.orbit LIKE ?";
 
     public List<Astronaut> getAll() throws SQLException {
         return getSpecifiedSQLQueryStatement(SQL_GET_ALL);
@@ -129,7 +129,7 @@ public class AstronautDAO {
     }
 
     public List<Astronaut> getWithNationality(String nationality) throws SQLException {
-        return getSpecifiedSQL(SQL_ASTRONAUTS_WITH_NATIONALITY, nationality);
+        return getSpecifiedSQL(SQL_ASTRONAUTS_WITH_NATIONALITY, "%"+nationality+"%");
     }
 
     public List<Astronaut> getWithoutRocketAssigned() throws SQLException {
@@ -137,7 +137,7 @@ public class AstronautDAO {
     }
 
     public List<Astronaut> getAllowedNotLeaderSpecifiedOrbit(String orbit) throws SQLException {
-        return getSpecifiedSQL(SQL_SPECIFIED_ORBIT_NOT_LEADER_ALLOWED_IN_SPACE, orbit);
+        return getSpecifiedSQL(SQL_SPECIFIED_ORBIT_NOT_LEADER_ALLOWED_IN_SPACE, "%"+orbit+"%");
     }
 
     private List<Astronaut> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {

@@ -64,8 +64,6 @@ public class FormCelestialBody {
      */
     public boolean validData(){
         return !(txtName.getText().isBlank() ||
-                txtMass.getText().isBlank() ||
-                txtRadius.getText().isBlank() ||
                 cmbCategory.getValue() == null ||
                 cmbOrbit.getValue() == null);
     }
@@ -84,6 +82,16 @@ public class FormCelestialBody {
         txtName.textProperty().addListener((observable, oldValue, newValue) -> updateSaveButton());
         txtMass.textProperty().addListener((observable, oldValue, newValue) -> updateSaveButton());
         txtRadius.textProperty().addListener((observable, oldValue, newValue) -> updateSaveButton());
+        cmbCategory.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
+        cmbOrbit.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
     }
 
     /**
@@ -93,12 +101,8 @@ public class FormCelestialBody {
     @FXML
     public void saveCelestialBody() {
         try{
-            String name = txtName.getText();
-            Integer mass = Integer.valueOf(txtMass.getText());
-            Integer radius = Integer.valueOf(txtRadius.getText());
-            Category category = cmbCategory.getValue();
-            Orbit orbit = cmbOrbit.getValue();
-            CelestialBody celestialBody = new CelestialBody(name, mass, radius, category, orbit);
+            CelestialBody celestialBody = getCelestialBody();
+
             if (this.celestialBodyToUpdate == null){
                 if (celestialBodyDAO.save(celestialBody)){
                     Utils.alert(Alert.AlertType.INFORMATION, "CELESTIAL BODY ADDED SUCCESSFULLY", "Celestial body added to the database", "The celestial body " + celestialBody.getCelestialBodyName() + " was added without errors to the database");
@@ -118,6 +122,21 @@ public class FormCelestialBody {
             Utils.alert(Alert.AlertType.ERROR,"ERROR", "There was an error while storing celestial body on database", "Details: " + e.getMessage());
             System.out.println(Arrays.toString(e.getStackTrace()));
         }
+    }
+
+    private CelestialBody getCelestialBody() {
+        String name = txtName.getText();
+        int mass = 0;
+        int radius = 0;
+        if ( ! txtMass.getText().isEmpty() ){
+            mass = Integer.parseInt(txtMass.getText());
+        }
+        if ( ! txtMass.getText().isEmpty() ){
+            radius = Integer.parseInt(txtRadius.getText());
+        }
+        Category category = cmbCategory.getValue();
+        Orbit orbit = cmbOrbit.getValue();
+        return new CelestialBody(name, mass, radius, category, orbit);
     }
 
     /**

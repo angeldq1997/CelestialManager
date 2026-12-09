@@ -30,9 +30,9 @@ public class CelestialBodyDAO {
     private static final String SQL_RADIUS_MORE_THAN = "SELECT * FROM CelestialBody WHERE radius > ?";
     private static final String SQL_RADIUS_LESS_THAN = "SELECT * FROM CelestialBody WHERE radius < ?";
 
-    private static final String SQL_ORBIT = "SELECT * FROM CelestialBody WHERE orbit = ?";
+    private static final String SQL_ORBIT = "SELECT * FROM CelestialBody WHERE orbit LIKE ?";
 
-    private static final String SQL_CATEGORY = "SELECT * FROM CelestialBody WHERE category = ?";
+    private static final String SQL_CATEGORY = "SELECT * FROM CelestialBody WHERE category LIKE ?";
 
     private static final String SQL_BY_ASTRONAUT_NAME = "SELECT cb.* FROM CelestialBody cb " +
             "INNER JOIN Project p ON p.celestialBodyName = cb.celestialBodyName " +
@@ -159,11 +159,11 @@ public class CelestialBodyDAO {
     }
 
     public List<CelestialBody> getByOrbit(String orbit) throws SQLException {
-        return getSpecifiedSQL(SQL_ORBIT, orbit);
+        return getSpecifiedSQL(SQL_ORBIT, "%"+orbit+"%");
     }
 
     public List<CelestialBody> getByCategory(String category) throws SQLException {
-        return getSpecifiedSQL(SQL_CATEGORY, category);
+        return getSpecifiedSQL(SQL_CATEGORY, "%"+category+"%");
     }
 
     public List<CelestialBody> getByAstronautName(String name) throws SQLException {

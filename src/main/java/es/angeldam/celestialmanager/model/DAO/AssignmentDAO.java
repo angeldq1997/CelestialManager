@@ -28,8 +28,8 @@ public class AssignmentDAO {
     private static final String SQL_GET_ALL_ASTRONAUT = "SELECT assign.* " +
             "FROM assign INNER JOIN Astronaut a ON a.idAstronaut = assign.idAstronaut WHERE a.name LIKE ?";
 
-    private static final String SQL_GET_ALL_WITH_LEADER = "SELECT assign.* " +
-            "FROM assign INNER JOIN Astronaut lead ON lead.idAstronaut = assign.leaderID WHERE lead.name LIKE ?";
+    private static final String SQL_GET_ALL_WITH_LEADER = "SELECT assign.* FROM assign " +
+            "LEFT JOIN Astronaut a ON a.idAstronaut = assign.leaderID WHERE assign.leaderID IS NULL";
 
     public Assignment getByID(int idAssignment) throws SQLException {
         Assignment assignment = null;
@@ -117,8 +117,8 @@ public class AssignmentDAO {
         return getSpecifiedSQL(SQL_GET_ALL_ASTRONAUT, "%"+astronautName+"%");
     }
 
-    public List<Assignment> getAllByLeader(String leaderName) throws SQLException {
-        return getSpecifiedSQL(SQL_GET_ALL_WITH_LEADER, "%"+leaderName+"%");
+    public List<Assignment> getAllByLeader() throws SQLException {
+        return getSpecifiedSQLStatement(SQL_GET_ALL_WITH_LEADER);
     }
 
     public List<Assignment> getAllWithDate(Date date) throws SQLException {

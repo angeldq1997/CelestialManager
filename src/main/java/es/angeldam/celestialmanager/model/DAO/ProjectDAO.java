@@ -25,7 +25,7 @@ public class ProjectDAO {
 
     private static final String SQL_CB_NAME_LIKE = "SELECT * FROM Project WHERE celestialBodyName LIKE ?";
 
-    private static final String SQL_BY_OFFICE = "SELECT * FROM Project WHERE office = ?";
+    private static final String SQL_BY_OFFICE = "SELECT * FROM Project WHERE office LIKE ?";
 
     public Project getByID(int idProject) throws SQLException {
         Project project = null;
@@ -128,7 +128,7 @@ public class ProjectDAO {
     }
 
     public List<Project> getByOffice(String office) throws SQLException {
-        return getSpecifiedSQL(SQL_BY_OFFICE, office);
+        return getSpecifiedSQL(SQL_BY_OFFICE, "%"+office+"%");
     }
 
     public List<Project> getSpecifiedSQL(String SQL_QUERY, String text) throws SQLException {

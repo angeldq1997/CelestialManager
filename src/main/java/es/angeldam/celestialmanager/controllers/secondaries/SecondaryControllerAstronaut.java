@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Optional;
 
@@ -137,7 +138,6 @@ public class SecondaryControllerAstronaut {
         }
         openFormAstronaut(astronaut);
         configureAstronautTable(loadAstronauts());
-        astronautTable.getSelectionModel().select(astronaut);
     }
 
     public void removeAstronaut(ActionEvent actionEvent) {
@@ -169,12 +169,18 @@ public class SecondaryControllerAstronaut {
                 ObservableList<Astronaut> astronautObservableList = FXCollections.observableArrayList(astronautList);
                 astronautTable.setItems(astronautObservableList);
             }
-        } catch (Exception e) {
-            Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND SEARCH", "You entered: " + searchAstronautField.getText() + " it produced an exception", e.getMessage());
+        } catch (InputMismatchException e) {
+            if (e.getMessage().equals("Text not valid")){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR TEXT NOT VALID", "You entered: " + searchAstronautField.getText() + " it produced an error", "PLEASE ENTER t / true / active / complete OR ENTER f / false / inactive / incomplete");
+            } else {
+                Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND SEARCH", "You entered: " + searchAstronautField.getText() + " it produced an error", "Please check again the text written");
+            }
+        } catch (SQLException e){
+            Utils.alert(Alert.AlertType.ERROR, "ERROR WITH THE DATABASE", "You entered: " + searchAstronautField.getText() + " it produced a database error", "Please contact with the administrator");
         }
     }
 
-    private List<Astronaut> getListWithFilter() throws SQLException {
+    private List<Astronaut> getListWithFilter() throws InputMismatchException, SQLException {
         List<Astronaut> astronautList = new ArrayList<>();
         if (filter.getSelectedToggle() == null) {
             Utils.alert(Alert.AlertType.ERROR, "ERROR, RADIO NOT SELECTED", "You have to select a radio: ", "Please try again selecting one");
@@ -208,9 +214,13 @@ public class SecondaryControllerAstronaut {
         return astronautList;
     }
 
-    private boolean checkBoolean(String text){
-        return text.equalsIgnoreCase("yes")
-                || text.equalsIgnoreCase("t")
-                || text.equalsIgnoreCase("true");
+    private boolean checkBoolean(String text) throws InputMismatchException {
+        if ( text.equalsIgnoreCase("yes") || text.equalsIgnoreCase("t") || text.equalsIgnoreCase("true") || text.equalsIgnoreCase("active") || text.equalsIgnoreCase("complete") ){
+            return true;
+        } else if ( text.equalsIgnoreCase("no") || text.equalsIgnoreCase("f") || text.equalsIgnoreCase("false") || text.equalsIgnoreCase("inactive") || text.equalsIgnoreCase("incomplete") ){
+            return false;
+        } else {
+            throw new InputMismatchException("Text not valid");
+        }
     }
 }

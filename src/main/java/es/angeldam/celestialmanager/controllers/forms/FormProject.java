@@ -77,6 +77,16 @@ public class FormProject {
      */
     private void addListeners(){
         txtObjective.textProperty().addListener((observable, oldValue, newValue) -> updateSaveButton());
+        cmbCelestialBody.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
+        cmbOffice.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
+            if ( options.getValue() != null ){
+                updateSaveButton();
+            }
+        });
     }
 
     /**

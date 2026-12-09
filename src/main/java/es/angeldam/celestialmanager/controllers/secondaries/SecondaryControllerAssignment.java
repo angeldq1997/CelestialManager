@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Optional;
 
@@ -158,18 +159,22 @@ public class SecondaryControllerAssignment {
         try {
             List<Assignment> assignmentList = getListWithFilter();
 
-            if ( assignmentList.isEmpty() ){
+            if (assignmentList.isEmpty()) {
                 Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND DATA", "Couldn't find data specified with text: " + searchAssignmentField.getText(), "Please try again with another text");
             } else {
                 ObservableList<Assignment> astronautObservableList = FXCollections.observableArrayList(assignmentList);
                 assignmentTable.setItems(astronautObservableList);
             }
-        } catch (Exception e) {
+        }catch (InputMismatchException e) {
+            if ( e.getMessage().equals("Not valid date") ){
+                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter a search with format YYYY-MM-DD: ", "Please try again entering a date");
+            }
+        } catch (SQLException e) {
             Utils.alert(Alert.AlertType.ERROR, "ERROR COULDN'T FIND SEARCH", "You entered: " + searchAssignmentField.getText() + " it produced an exception", e.getMessage());
         }
     }
 
-    private List<Assignment> getListWithFilter() throws SQLException {
+    private List<Assignment> getListWithFilter() throws SQLException, InputMismatchException {
         List<Assignment> assignmentList = new ArrayList<>();
 
         if (filter.getSelectedToggle() == null ) {
@@ -182,11 +187,11 @@ public class SecondaryControllerAssignment {
             assignmentList = assignmentDAO.getAllRocket(searchAssignmentField.getText());
 
         } else if (filter.getSelectedToggle() == leaderRadio){
-            assignmentList = assignmentDAO.getAllByLeader(searchAssignmentField.getText());
+            assignmentList = assignmentDAO.getAllByLeader();
 
         } else if (filter.getSelectedToggle() == plannedDateRadio){
-            if (searchAssignmentField.getText().isEmpty()){
-                Utils.alert(Alert.AlertType.ERROR, "ERROR, EMPTY SEARCH", "You have to enter a search with format YYYY-MM-DD or DD/MM/YYYY: ", "Please try again entering a date");
+            if (searchAssignmentField.getText().isEmpty() || ! searchAssignmentField.getText().matches("^\\d{4}\\-(0[1-9]|1[012])\\-(0[1-9]|[12][0-9]|3[01])$")){
+                throw new InputMismatchException("Not valid date");
             } else {
                 assignmentList = assignmentDAO.getAllWithDate(Date.valueOf(searchAssignmentField.getText()));
             }
